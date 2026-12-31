@@ -24,10 +24,10 @@ to October 2026.
 
 | | |
 |---|---|
-| **Works on the real arm** | jogging all four joints to commanded angles; the gripper; picking up and releasing an object; teaching poses; E-STOP and recovery; Wi-Fi control from a phone; over-the-air updates; live object detection from the hand camera |
+| **Works on the real arm** | jogging all four joints to commanded angles; the gripper; picking up and releasing an object; voice commands for the gripper; teaching poses; E-STOP and recovery; Wi-Fi control from a phone; over-the-air updates; live object detection from the hand camera |
 | **Works in simulation** | the full autonomous grab (scan → approach → grip → lift → hand off → home), checked by 940 automated tests |
 | **Not done yet** | **the base joint**: its printed gearbox still breaks under the full arm's weight, after seven redesigns ([the whole story](docs/BASE_GEARBOX.md)). Without it the arm can't lift itself, so autonomous grabbing hasn't run on the real arm yet. |
-| **In redesign** | **V3**, an arm built like a spine and bent by cables. What's here is a rough proof of concept made by Claude, which failed its simulated test ([details](cad/v3/README.md)). I'm redesigning it now. |
+| **In redesign** | **V3**, an arm built like a spine and bent by cables. The idea is mine and I'm redesigning it now. What's here so far is Claude's rough proof of concept of it, which failed its simulated test ([details](cad/v3/README.md)). |
 
 ## How it works
 
@@ -36,6 +36,7 @@ to October 2026.
 | **Mechanics** | Shoulder, elbow and wrist driven by ST3215 servos through HTD3M timing belts (6.7:1, 6:1, 2.25:1). The base, which lifts the whole arm, uses a self-locking worm stage into a 10:1 cycloidal reducer. Everything structural is printed in PETG. The gripper has two prongs and one servo, and twist-locks on and off ([why it isn't a hand](docs/GRIPPER.md)). |
 | **Electronics** | One Seeed XIAO ESP32-S3 Sense runs everything: five serial bus servos, the camera, Wi-Fi and the control pages. The servos connect to the board through just two resistors per bus. A 3S LiPo powers it. |
 | **Firmware** | Multi-turn motion on single-turn servos, inverse kinematics with a model of the wearer's body, seven taught poses, a grab state machine, and a safety layer that never trusts a servo write it hasn't read back. |
+| **Voice control** | My phone's microphone listens for key words, and the arm does the matching action, such as gripping or letting go. |
 | **Vision** | YOLOv8s on a laptop reads the hand camera, estimates the object's 3D position (within about 3 cm, calibrated for one bottle so far), and sends it to the arm. Once all the calibration is complete, the YOLO model will run on the user's phone, which becomes the main processing hub for the AI, so no laptop is needed. The phone's battery life, and whether budget phones can run it, haven't been tested yet. |
 | **Testing** | The exact firmware compiles on a PC against a simulated servo bus, so every bug I find on the arm becomes a test first. |
 
@@ -97,9 +98,9 @@ More pictures are in the [build gallery](docs/GALLERY.md), and more clips in [`d
 
 ![V2 with its parts labelled, CAD render](docs/images/v2_labelled.jpg)
 
-**V3** (in redesign): the whole arm becomes a tensegrity spine, bent by cables from servos on the back. In November 2026
-Claude made a rough proof of concept from my idea, which is in [`cad/v3/`](cad/v3). I'm redesigning it properly, and that
-version will go up when it's complete.
+**V3** (in redesign): my idea for turning the whole arm into a tensegrity spine, bent by cables from servos on the back. I'm
+redesigning it now, and my version will go up when it's complete. Until then, [`cad/v3/`](cad/v3) holds the rough proof of
+concept Claude made from the idea in November 2026.
 
 ![The V3 proof of concept: a render of the simulation, not a photo](docs/images/v3_simulation.jpg)
 
@@ -128,5 +129,5 @@ I've used Claude, an AI assistant, on this project since September 2026. I used 
 - **FEA and V3:** FEA analysis and rough first drafts for V3.
 - **Notes:** writing up the docs and timeline from my logs.
 
-**V3 so far is Claude's rough proof of concept.** The idea is mine; Claude made the models and simulations in
-[`cad/v3/`](cad/v3). I'm redesigning V3 myself, and my version will be uploaded when it's complete.
+**V3 is my idea, and I'm redesigning it myself.** The models and simulations in [`cad/v3/`](cad/v3) are Claude's rough proof of
+concept. My version will be uploaded when it's complete.

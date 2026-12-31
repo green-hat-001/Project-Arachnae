@@ -245,7 +245,7 @@ forearm, a cycloidal reducer on the base, and an ESP32 with a camera in the hand
   (stable lock on the bottle, up to 0.90 confidence) and edited the prototype film.
 
 ### Oct 7
-- GEMS Global Innovation Challenge (GIC). Project Arachnae placed second, though it didn't win an award.
+- GEMS Global Innovation Challenge (GIC). Project Arachnae won Silver in the Reduced Inequalities category.
 
 ### Oct 8
 - Reorganised this repo and wrote these docs.
