@@ -41,30 +41,14 @@ the iteration folder is its version.
 | `printed_parts/` | the printable parts by segment: `base/`, `shoulder/`, `upper_arm/`, `elbow/`, `forearm/`, `gripper/`, `battery/`, `misc/` |
 | `printed_parts/gripper/` | changed from RobotDigg's RC2SR two-finger gripper to take an ST3215 and fit my forearm ([GRIPPER.md](../docs/GRIPPER.md)) |
 | `pulleys/` | HTD3M timing pulleys and belts. The elbow pulley went from 40T to 38T and the forearm driver from 36T to 34T in July/August |
-| `base_drive/` | **the base gearbox story**, in the order I tried things (below) |
-| `tool_modules/pencil_module/` | a twist-on pencil tool for the gripper's quarter-turn mount. Designed, not printed yet |
-
-### `v2/base_drive/`
 
 The base joint is driven servo → worm → gear → 10:1 cycloidal reducer → arm. It is the joint that lifts the whole
-arm, and it is where most of my time went. The full story is in [`docs/BASE_GEARBOX.md`](../docs/BASE_GEARBOX.md).
-
-| Folder | Status | What |
-|---|---|---|
-| `1_worm_4start/` | replaced | 4-start module-0.5 worm and 20T helical gear (5:1), and the first V-shaped gear-tip bracket. The teeth were too thin to print. |
-| `2_worm_2start_and_face_gear/` | latest | 2-start module-1.0 worm (5:1 with a 10T gear, then 10:1 with a 20T face gear). Holds the helical stub gear, the throated gear, the face gear v1/v2, the thrust washers, and the four-arm bracket that failed |
-| `servo_holder_v2/` | built | a stiff servo holder that clamps flat to the case, lightened 14 % with topology optimisation |
-| `cycloid_gearbox/` | built | the two cycloidal discs, and the one-piece double cam that replaced two separately pinned cams |
-
-The gearbox and the parts I printed are mine, drawn in Fusion. My files for the replacement parts go in
-[`fusion/`](v2/base_drive/fusion). Claude did the FEA, and the FreeCAD files in the four folders above are its versions.
-
-Each folder has its own README with the geometry, checks and printing notes.
+arm, and it is where most of my time went. My gearbox is `assemblies/Base_cycloidal_gearbox_v1/v2` and `printed_parts/base/`,
+and the full story is in [`docs/BASE_GEARBOX.md`](../docs/BASE_GEARBOX.md).
 
 ## Frames and units
 
-Millimetres throughout. Files in `base_drive/` use the `Base_cycloidal_gearbox_v2.step` assembly frame
-(base axis +Z), except the worm-stage parts, which use the worm component's frame (explained in that folder's README).
+Millimetres throughout. `Base_cycloidal_gearbox_v2.step` has the base axis along +Z.
 `Full_arm_v2.stp` is modelled with the arm straight along the base axis. It is the source of the link lengths and belt
 ratios in [`firmware/Final_Firmware_Main/config.h`](../firmware/Final_Firmware_Main/config.h): shoulder 6.667:1, elbow 6:1,
 forearm 2.25:1, shoulder-to-elbow 189.2 mm, elbow-to-wrist 400 mm, wrist-to-grasp-centre about 475 mm.
