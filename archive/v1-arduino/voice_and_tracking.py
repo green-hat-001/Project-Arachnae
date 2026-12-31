@@ -6,10 +6,10 @@ import speech_recognition as sr
 from ultralytics import YOLO
 
 # --- CONFIGURATION ---
-CAM_ID = 0  # YOUR FPV CAM INDEX (Check this!)
-SERIAL_PORT = 'COM5'  # YOUR ARDUINO PORT (Check this!)
+CAM_ID = 0
+SERIAL_PORT = 'COM5'
 BAUD_RATE = 115200
-MIC_INDEX = 3  # YOUR MICROPHONE INDEX (From previous test)
+MIC_INDEX = 3
 
 # MOVEMENT SETTINGS
 RANGE_SMALL = 60  # Pixels: Use Wrist
@@ -115,7 +115,6 @@ while True:
 
         # --- X-AXIS (STEPPER BASE) ---
         if abs(err_x) > DEADZONE:
-            # IF CAMERA PANS WRONG WAY: Swap 'B_RIGHT' and 'B_LEFT' below
             if err_x > 0:
                 serial_cmd = "B_RIGHT"
                 cmd_log = "BASE RIGHT >>"
@@ -125,8 +124,6 @@ while True:
 
         # --- Y-AXIS (ARM HIERARCHY) ---
         if abs(err_y) > DEADZONE:
-            # IF ARM MOVES WRONG WAY: Swap '+' and '-' below
-            # Currently: Object is LOWER (err_y > 0) -> Send '+' (Increase Angle/Down)
             dir_sign = "+" if err_y > 0 else "-"
             dir_name = "DOWN" if err_y > 0 else "UP"
 
@@ -145,8 +142,6 @@ while True:
 
             # Combine commands (Base + Arm)
             if serial_cmd != "":
-                # If we are moving Base, maybe pause Arm to be safe?
-                # Or send both. Let's send Arm command as priority for now.
                 serial_cmd = f"{joint}{dir_sign}"
             else:
                 serial_cmd = f"{joint}{dir_sign}"

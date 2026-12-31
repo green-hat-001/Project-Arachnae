@@ -170,7 +170,7 @@
 // Arm Segments (DS3218)
 #define S_SHOULDER 0  
 #define S_WRIST_J  1  
-#define S_ELBOW    2  // CHANGED NAME TO MATCH PYTHON
+#define S_ELBOW    2
 
 // Hand/Gripper (MG996R)
 #define CH_THUMB   4  
@@ -191,7 +191,7 @@ AccelStepper baseStepper(AccelStepper::DRIVER, STEPPER_PUL_PIN, STEPPER_DIR_PIN)
 
 // --- STATE TRACKING ---
 int angIndex = 0, angThumb = 60, angRotW = 0; 
-int angS = 90, angE = 90, angWJ = 90; // CHANGED angF -> angE
+int angS = 90, angE = 90, angWJ = 90;
 int lastP_Idx = 100, lastP_Thm = 266, lastP_Rot = 100;
 
 void setup() {
@@ -246,7 +246,7 @@ void processCommand(String cmd) {
     Serial.print("Shoulder: "); Serial.println(angS);
   }
 
-  // ELBOW (Formerly Forearm) - Fixed to listen for "E"
+  // ELBOW
   else if (cmd == "E+") { 
     angE = constrain(angE + 5, 0, 180); 
     updateArm(); 
