@@ -7,12 +7,13 @@ The decisions that shaped the arm, why I made them, and how each turned out. The
 
 ### 1. A worn arm instead of a socket prosthetic
 
-**Context.** I started this for a friend who doesn't have an arm. Powered prosthetic arms cost more than many people
+**Context.** The project began with wanting Doctor Octopus's arms, then became about a friend who doesn't have
+an arm. Powered prosthetic arms cost more than many people
 earn in a year, and many users give them up.
 **Decision.** Build an arm that is worn on a back plate and reaches around the body, instead of one that attaches to
 a residual limb.
 **Why.** It doesn't need a custom-fitted socket, it can be carried by the back, and anyone can try it on, which made it
-something I could actually build and test. <!-- CONFIRM: reason inferred, check wording -->
+something I could actually build and test.
 **Outcome.** The arm has been worn, on me and held against my father, and has picked up and released an object.
 
 ### 2. V1 → V2: serial bus servos instead of hobby servos and a stepper
@@ -29,16 +30,16 @@ any time and has a much higher torque ceiling, so the arm can know its own pose 
 **Decision.** A Seeed XIAO ESP32-S3 Sense runs the servos, the camera, Wi-Fi and the web pages. Early V2 had a separate
 ESP32-CAM in the hand.
 **Why.** One board means one power supply, one firmware, one network address, and a camera already wired to the
-computer that drives the arm. <!-- CONFIRM: reason inferred, check wording -->
+computer that drives the arm.
 **Outcome.** Works. The cost is that everything shares one CPU, which is why all motion is non-blocking (decision 7).
 
 ### 4. Two resistors instead of a servo driver board
 
 **Context.** The servos share one half-duplex data wire. A Waveshare driver board handled that in hardware, until it
 stopped talking to the servos in mid-September.
-**Decision.** Splice the ESP32 onto the bus with a 300 Ω resistor on TX and a 10 kΩ resistor on RX.
+**Decision.** Splice the ESP32 onto the bus with a 10 kΩ resistor on TX (D6) and a 300 Ω resistor on RX (D7).
 **Why.** Two resistors fit inside the arm and need no extra power. The firmware can handle the side effects (it hears its
-own echo, and writes are unacknowledged). <!-- CONFIRM: reason inferred, check wording -->
+own echo, and writes are unacknowledged).
 **Outcome.** It works, but it made the bus driver the hardest part of the firmware. See decisions 5 and 8.
 
 ### 5. A second bus junction for the gripper
@@ -89,13 +90,13 @@ invalidates what I've taught.
 
 **Decision.** IK refuses targets outside the envelope of the taught poses and any pose where a link would hit my torso,
 head, neck, shoulders or right arm.
-**Why.** A wrong gear ratio or a bad CV target should fail safely, not swing a 2 kg arm into my head.
+**Why.** A wrong gear ratio or a bad CV target should fail safely, not swing a 1 m arm into my head.
 
 ### 12. A self-locking worm for the base
 
 **Decision.** Keep a worm stage in front of the cycloid even when it fought me.
 **Why.** It self-locks, so when torque is cut the arm holds instead of dropping and backdriving the servo.
-**Outcome.** Six rounds of redesign; not solved yet. The full story is in [BASE_GEARBOX.md](BASE_GEARBOX.md).
+**Outcome.** Seven rounds of redesign; not solved yet. The full story is in [BASE_GEARBOX.md](BASE_GEARBOX.md).
 
 ### 13. Header-only firmware and a simulator
 

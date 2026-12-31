@@ -80,7 +80,6 @@ orientation is a design decision, not a slicer setting. Stiffness of the mount m
 ## Small ones
 
 - **The XIAO wouldn't boot** with an unpowered servo board on its TX/RX lines.
-- **3.3 V into the 3V3 pin does nothing**: it's a regulator output. 5 V goes into VUSB.
 - **OTA crashed the board** mid-update: the `huge_app` partition table has no second app slot. `default.csv` fixed it.
 - **The arm "disappeared" from Wi-Fi**: the phone hotspot had changed its subnet, my phone isolates hotspot clients,
   and once two hotspots with the same name were on at the same time. The arm now always falls back to its own network

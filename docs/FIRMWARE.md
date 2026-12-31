@@ -29,8 +29,8 @@ PC by `#include`-ing it, so there is one copy of the code and nothing to keep in
 This is the least forgiving part of the system.
 
 **Wiring.** The ST3215s talk half-duplex serial at 1 Mbaud on a single data wire. Instead of a driver board I splice the
-ESP32's TX and RX onto that wire with two resistors: TX through 300 Ω, RX through 10 kΩ, both to one solder node.
-TX idles high through its 300 Ω, so no pull-up is needed. The cost: the ESP32 hears every byte it sends echoed back on
+ESP32's TX and RX onto that wire with two resistors: TX (D6) through 10 kΩ, RX (D7) through 300 Ω, both to one solder node.
+TX idles high through its 10 kΩ, so no pull-up is needed. The cost: the ESP32 hears every byte it sends echoed back on
 RX, and servo writes are never acknowledged.
 
 **Two buses.** One junction can drive at most four servos. I measured it on 2026-09-27: the four joints alone are clean

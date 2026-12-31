@@ -4,14 +4,21 @@ The base is the joint I spent the most time on, and it still isn't solved. This 
 each way it failed, how I worked out why, and what I'd do next. The CAD for every stage is in
 [`cad/v2/base_drive/`](../cad/v2/base_drive).
 
+I designed the original drive, printed and fitted every version, and ran every test. From round 1 on, the CAD for the
+new parts, the video measurements and the FEA were done with Claude, an AI assistant ([How I used AI](../README.md#how-i-used-ai)).
+
 ![The arm on the bench, base and servo holder on the left](images/base/01_arm_on_bench.jpg)
 
 ## Why the base is hard
 
-The arm is about 1 m long and weighs about 2 kg, and it is worn on the back. The base axis sticks straight back out
+The arm is about 1 m long and weighs just under 1 kg, and it is worn on the back. The base axis sticks straight back out
 of the shoulder blade, so the base does not just turn the arm: **it lifts and lowers the whole arm** sideways in the
 plane of the back. With the arm straight out, gravity puts about **7.7 N·m** on the base (my estimate, from the CAD
 volumes, 2 kg total and 60 g per servo).
+
+> **Correction.** That 7.7 N·m assumed a 2 kg arm. I later weighed it at just under 1 kg, which puts the base at roughly
+> 3.5 N·m (scaled, an estimate). The gear and holder loads further down were worked out from 7.7, so they are too high by
+> about the same factor.
 
 One ST3215 gives about 2.9 N·m at stall on 12 V, so the base needs a big reduction. The drive is:
 
@@ -44,8 +51,8 @@ sensor, and I stopped using it to diagnose mesh problems.
 
 To keep the self-locking worm but make the base faster, I went from 1 start to 4: 20:1 became **5:1**, with an 8.86°
 lead angle (still self-locking for PETG on PETG, but with less margin). I kept the 11.55 mm centre distance, the
-module (0.5), the tooth count, the horn flange and the rod bore, so it dropped into the existing case. I simulated
-the mesh through a full worm revolution in 15° steps: no interference at any phase, minimum gap 0.046 mm.
+module (0.5), the tooth count, the horn flange and the rod bore, so it dropped into the existing case. A simulation of
+the mesh through a full worm revolution in 15° steps showed no interference at any phase, with a minimum gap of 0.046 mm.
 
 **Result:** it still skipped under load, and the worm's thread crests flattened. At module 0.5 each crest was about
 **0.42 mm thick, one extrusion line** from a 0.4 mm nozzle, and the working depth was only about 0.9 mm. Any 1 mm of
@@ -97,19 +104,19 @@ being destroyed, which told me something was still letting the teeth separate.
 
 ### Diagnosis B: the servo holder rocks at every skip
 
-I filmed the base from the side while it skipped (5.4 s, handheld, with sound) and measured **relative rotation**
-between parts, which cancels the camera's own movement: I tracked 150 feature points per region through all 162
-frames with optical flow, fitted a rigid rotation per region per frame, and subtracted the case's rotation from the
-holder's. Separately, I computed the audio loudness in 50 ms windows.
+I filmed the base from the side while it skipped (5.4 s, handheld, with sound). From that clip, a script Claude wrote
+measured the **relative rotation** between parts, which cancels the camera's own movement: it tracked 150 feature points
+per region through all 162 frames with optical flow, fitted a rigid rotation per region per frame, and subtracted the
+case's rotation from the holder's. The audio loudness was computed separately, in 50 ms windows.
 
 ![Holder rotation against the audio level](images/base/09_holder_rocking_vs_audio.png)
 
 The holder rotates **1.5 to 2.2°** relative to the case at 1.5, 3.1 and 4.6 s, and the three loud cracks in the audio
-fall at the same moments. The CAD explained why: the old holder didn't touch the case at all (a 2.1 mm gap). It hung
+fall at the same moments. The gear bracket moves too, up to about 0.9°, but less than half as far. The CAD explained why: the old holder didn't touch the case at all (a 2.1 mm gap). It hung
 from two thin 8 × 8 mm arms clamped between nuts on threaded rods, with the servo 35 mm beyond the bolt line. A 2° tilt
 moves the worm about a millimetre at the mesh, and the teeth only engage 1.55 mm.
 
-## Round 5: a new servo holder, lightened with my own FEA (Oct 2)
+## Round 5: a new servo holder, lightened with FEA (Oct 2)
 
 The case's ear undersides and its floor are one flat plane, so the new holder clamps **flat against the case**
 (about 920 mm² of contact instead of none), with Ø16 bosses bearing directly on the ears, full-depth side wings,
@@ -117,11 +124,11 @@ cheeks hugging the worm cradle, and a 7 mm back plate.
 
 ![New holder fitted](images/base/13_new_holder_fitted_top.png)
 
-No FEA package was installed, so I wrote one in Python: voxelised the holder at 1.5 mm (13,198 voxels, within 0.1 % of
-the CAD volume), 8-node brick elements, PETG E = 2000 MPa, an algebraic-multigrid preconditioned solver. I validated it
-on a bar in tension (within 2 % of FL/EA). I worked the loads out from the arm: about 200 N of axial thrust on the
-worm and 88 to 94 N sideways and radial, in four load cases. Then I ran a SIMP topology optimisation (keep 30 % of the
-free material, maximise stiffness) and turned its answer into three printable pockets.
+No FEA package was installed, so Claude wrote a small one in Python: it voxelised the holder at 1.5 mm (13,198 voxels, within 0.1 % of
+the CAD volume), 8-node brick elements, PETG E = 2000 MPa, an algebraic-multigrid preconditioned solver. It was checked
+on a bar in tension (within 2 % of FL/EA). The loads come from the arm: about 200 N of axial thrust on the
+worm and 88 to 94 N sideways and radial, in four load cases. A SIMP topology optimisation (keep 30 % of the
+free material, maximise stiffness) then gave a shape that became three printable pockets.
 
 ![Topology optimisation slices](images/base/18_topology_optimisation_slices.png)
 
@@ -136,8 +143,8 @@ idealised contacts, voxel stair-steps, no creep.
 
 ## Round 6: a throated worm wheel (Oct 3)
 
-With the holder solid, I wanted more teeth sharing the load. I generated a **throated** (enveloping) 10-tooth wheel by
-simulating the worm cutting it, slice by slice in 2D, then checked it with FEA: about **2× stronger** than the straight
+With the holder solid, I wanted more teeth sharing the load. The next gear was a **throated** (enveloping) 10-tooth wheel, generated by
+simulating the worm cutting it, slice by slice in 2D, then checked with FEA: about **2× stronger** than the straight
 helical. The cycloid ratio mattered for the margin, so I counted it: 10 lobes and 11 pins, **10:1** (not the 20:1 I had
 assumed). The base total became 5 × 10 = 50.
 
@@ -156,7 +163,7 @@ still flexed too much along the gear's axis, the direction that matters for a th
 A face gear driven by the same worm turns the separating force from sideways (about 90 N) into **along the gear's
 axis** (about 9 N sideways plus friction), which the bearing stack can take. It is a straight reprint: same worm v2,
 holder, rod, pin and washers, no cutting of the case. It has 20 teeth, so the stage is 10:1 and the base total 100.
-I generated it the same way (simulated hobbing), with tooth strength about the same as the throated wheel's (safety
+It was generated the same way (simulated hobbing), with tooth strength about the same as the throated wheel's (safety
 factor about 0.9 with the arm straight out); the gain is robustness, not strength.
 
 - **First print:** sheared the tooth tips. There was a 0.5 to 1 mm gap under the gear, and the mesh force always pushes
@@ -172,12 +179,14 @@ factor about 0.9 with the arm straight out); the gain is robustness, not strengt
   tightened hard. With the competition the next day, I stopped working on the base and demonstrated the other four
   joints.
 
+![The worn face gear](images/base/20_face_gear_worn.jpg)
+
 ## Where it stands
 
 The base drives, holds and lifts a light load, but not the full arm reliably. Every printed gear stage I tried was
 either too weak in its teeth or let the teeth separate. What I'd do next, in order:
 
-1. **Counterbalance the arm** (a spring or elastic band from the back plate) so the base carries far less than 7.7 N·m.
+1. **Counterbalance the arm** (a spring or elastic band from the back plate) so the base carries far less of its weight.
    This attacks the cause instead of the symptom.
 2. **Move the reduction ahead of the printed parts**: a metal worm set, or a bought planetary stage, so the printed
    gears see less torque.

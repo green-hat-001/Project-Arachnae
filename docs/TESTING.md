@@ -2,7 +2,7 @@
 
 ## Why a simulator
 
-Testing on the real arm is slow, risky (it is a 2 kg arm on a person) and has no rewind. So before any firmware goes
+Testing on the real arm is slow, risky (it is a 1 m arm on a person) and has no rewind. So before any firmware goes
 near the arm, it runs in a hardware-free simulator on my laptop.
 
 [`firmware/tools/host_sim/test_main.cpp`](../firmware/tools/host_sim/test_main.cpp) `#include`s the real sketch,

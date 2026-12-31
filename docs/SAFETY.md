@@ -1,6 +1,6 @@
 # Safety
 
-This arm is worn on the body, is about 1 m long and weighs about 2 kg. Every safety rule below comes from that.
+This arm is worn on the body, is about 1 m long and weighs just under 1 kg. Every safety rule below comes from that.
 
 ## The rules I work by
 

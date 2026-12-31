@@ -7,10 +7,15 @@ are thin, so those months are reconstructed from the dates on my CAD files, code
 those entries to what the files show. The repo itself was reorganised and pushed on 2026-10-08, so commit dates are not
 the dates the work was done; this file is.
 
+"I" covers work I did with Claude, an AI assistant, from September 2026 on. Who did what is in
+[How I used AI](README.md#how-i-used-ai).
+
 - [V1: November 2025 to April 2026](#v1-november-2025-to-april-2026)
 - [V2 design: May to August 2026](#v2-design-may-to-august-2026)
 - [September 2026: bring-up](#september-2026-bring-up)
 - [October 2026: the base, vision and the demo](#october-2026-the-base-vision-and-the-demo)
+- [V3 proof of concept: November 2026](#v3-proof-of-concept-november-2026)
+- [December 2026](#december-2026)
 
 ---
 
@@ -53,7 +58,8 @@ and MG996R servos pulling rubber-band tendons in a five-finger hand, through a P
 - **Apr 7:** uploaded the V1 CAD through Git LFS (the assembly was named "Base V3"; it is the whole arm).
   The README already said V2 would move to ST3215 servos "for better feedback and controllability and much higher
   torque ceilings".
-- **Apr 28:** <!-- ASK: what the Apr 28 screenshot in the pitch deck was --> a screenshot used later in the pitch deck.
+- **Apr 28:** first computer-vision test: object detection running on my laptop. A screenshot of it went into the
+  pitch deck later.
 
 ---
 
@@ -88,7 +94,9 @@ forearm, a cycloidal reducer on the base, and an ESP32 with a camera in the hand
 
 ### July to August 2026
 - **Jul 31 – Aug 1:** cut the forearm driver pulley from 36T to 34T and the elbow pulley from 40T to 38T
-  <!-- ASK: why the pulley changes (belt length/tension?) -->. Re-exported the base gearbox print file.
+  because the belts I'd ordered turned out slightly too short (a mistake in the order). Rather than wait another month
+  for new belts, I took a tooth or two off the pulleys so the belts fit, at a small cost in torque. Re-exported the
+  base gearbox print file.
 - **Aug 29:** packaged the code (`arachnae_package`) with a wiring diagram.
 
 ---
@@ -122,8 +130,8 @@ forearm, a cycloidal reducer on the base, and an ESP32 with a camera in the hand
 - **Did:** rebuilt `servo_control.h` from scratch (non-blocking per-joint state machine, arm gate, watchdogs), fixed the
   PlatformIO build (a `.ino` inside a subfolder is never compiled), wrote the host simulator (254 checks), got OTA
   working (switched partition table), mounted the board in the arm and powered it.
-- **Found:** the XIAO needs 5 V on its 5V pin, not 3.3 V on 3V3. Then: **all four joints answered every read and
-  wouldn't move.** `/teach/diag` showed every goal register at 0: back-to-back bus writes were destroying each other.
+- **Found:** **all four joints answered every read and wouldn't move.** `/teach/diag` showed every goal register at 0:
+  back-to-back bus writes were destroying each other.
 - **Fixed:** `_afterWrite()`. All four joints jogged to commanded angles.
 - **Decided:** never move the arm by hand (backdriving an ST3215 can kill its board), so I added **Set this position
   as 0**. Fixed the network so every service starts even without the hotspot.
@@ -188,7 +196,7 @@ forearm, a cycloidal reducer on the base, and an ESP32 with a camera in the hand
   only when lifting.
 - **Found:** print orientation: the worm's lift flank was a 65° overhang. Reprinted it flipped at 0.08 mm layers; it
   survived. Then the gear broke: from video, the servo holder rocked 2° at every skip, in sync with the cracks in the audio.
-- **Decided:** a new servo holder clamped flat to the case, lightened 14 % with my own FEA and topology optimisation.
+- **Decided:** a new servo holder clamped flat to the case, lightened 14 % with FEA and topology optimisation.
 - **Also:** pushed `suite-4-cv-ch13` (free-motor base spin, Wi-Fi country fix). Found my phone's hotspot isolates
   clients, so the laptop now joins the arm's own network. First live CV test: the bottle is read as a "vase"; switched
   to YOLOv8s and accepted bottle-like classes. Calibrated the camera against tape measurements: RMS error from
@@ -219,7 +227,42 @@ forearm, a cycloidal reducer on the base, and an ESP32 with a camera in the hand
   (stable lock on the bottle, up to 0.90 confidence) and edited the prototype film.
 
 ### Oct 7
-- Competition. <!-- ASK: name of the competition, and the result -->
+- GEMS Global Innovation Challenge (GIC). Project Arachnae placed second, though it didn't win an award.
 
 ### Oct 8
 - Reorganised this repo and wrote these docs.
+
+---
+
+## V3 proof of concept: November 2026
+
+I wanted V3 to replace the whole arm with a tensegrity spine, after seeing a floating-joint Doctor Octopus build. In this
+month Claude, an AI assistant, turned that idea into a rough proof of concept: models and simulations, nothing printed.
+It is in [`cad/v3/`](cad/v3).
+
+### Nov 13
+- Three vertebra designs and a first sizing model.
+
+### Nov 18
+- A first box for the cable servos, 57.5 mm deep, and a study of where the hand can reach.
+
+### Nov 20
+- Three ways to mount it on the back, and a physics simulation of a table task.
+- **It failed.** It gripped the can but set it down 77 mm off, because the spine twisted to about twice the point where its
+  cables go slack.
+
+### Nov 21 to 24
+- A rotating base with a cycloidal gearbox. I don't expect that gearbox to work, so it stays as a visual only.
+- **Decided:** I'm redesigning V3 myself. My version goes in this repo when it's complete.
+
+---
+
+## December 2026
+
+### Dec 23
+- **Fixed:** the wiring docs had the two bus resistors swapped. I drew the circuit out from the arm: 10 kΩ on TX, 300 Ω on
+  RX, and 3.3 V from the buck converter into the 3V3 pin ([`docs/HARDWARE.md`](docs/HARDWARE.md)).
+
+### Dec 31
+- Added the V3 proof of concept, the missing V2 base and shoulder parts and short videos to this repo, corrected the
+  notes, and rewrote the README.
