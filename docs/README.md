@@ -12,6 +12,7 @@ the arm.
 | [SAFETY.md](SAFETY.md) | what can go wrong on a worn arm, and what stops it |
 | [OPERATING.md](OPERATING.md) | how to power, teach and move the arm |
 | [TESTING.md](TESTING.md) | the simulator, what it covers and what it can't prove |
+| [GRIPPER.md](GRIPPER.md) | from three tendon-driven fingers to two prongs, and why |
 | [BASE_GEARBOX.md](BASE_GEARBOX.md) | seven redesigns of the joint that still breaks |
 | [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md) | what I chose and why |
 | [GALLERY.md](GALLERY.md) | the build in pictures, from the first CAD to V2 |

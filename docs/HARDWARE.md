@@ -15,7 +15,8 @@ A 4-joint arm plus a gripper, worn on a back plate behind the right shoulder bla
 | Gripper | 5 | servo-driven sector gears opening and closing two jaws, balloon-covered fingertips for grip | 1 |
 
 Link lengths from the CAD: shoulder to elbow 189.2 mm, elbow to wrist 400 mm, wrist to grasp centre about 475 mm.
-The gripper twist-locks onto the forearm, so it can come off by hand.
+The gripper twist-locks onto the forearm, so it can come off by hand. How it works, and why it replaced V1's hand, is in
+[GRIPPER.md](GRIPPER.md).
 
 All structural parts are printed in PETG on a Bambu Lab A1 with a 0.4 mm nozzle. The CAD is in [`cad/v2/`](../cad/v2).
 

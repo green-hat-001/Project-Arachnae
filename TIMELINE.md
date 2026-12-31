@@ -86,7 +86,7 @@ forearm, a cycloidal reducer on the base, and an ESP32 with a camera in the hand
 ![V1 on the left and the first V2 segment on the right, April 28](docs/images/build/2026-04-28_v1_next_to_v2_cad.png)
 
 ### May 2026
-- **May 2:** looked at a flexible-finger gripper design for reference.
+- **May 2–3:** started V2's gripper from RobotDigg's two-finger design ([GRIPPER.md](docs/GRIPPER.md)).
 - **May 6:** the cycloidal disc and its pins, drawn in Fusion.
 - **May 7:** first full V2 assembly (`cad/v2/assemblies/Full_arm_v1.step`).
 - **May 14–15:** the base cycloidal gearbox (`Base_cycloidal_gearbox_v1.step`) and its print file.

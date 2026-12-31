@@ -259,6 +259,6 @@ not a base, so it is now `cad/v1/assemblies/V1_full_arm_assembly_v2.*`.
 |---|---|
 | `Misc/Cydlpidal base.3mf` (2026-08-01, 227 MB) | v2 of the base gearbox print file. It is a mesh export far too large for what it adds; the STEP of the same gearbox is in `cad/v2/assemblies/`. |
 | Seeed XIAO ESP32-S3 Sense model | third-party CAD (Seeed Studio); get it from Seeed |
-| RobotDigg flexible gripper (RC2SR / RC3SR) | third-party CAD I only used for reference |
+| RobotDigg flexible gripper (RC2SR / RC3SR) | third-party CAD. V2's gripper started from RC2SR; my changed parts are in `cad/v2/printed_parts/gripper/` |
 | Generator and FEA scripts, solver output | working files, not needed to print or open anything |
 | `Project arachnae CAD.zip` | an earlier rename had emptied it to 2 bytes; the full models are in this folder |

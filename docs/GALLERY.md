@@ -8,9 +8,11 @@ in the [timeline](../TIMELINE.md), and the clips are in [videos](videos/README.m
 - [V1: the hand](#v1-the-hand)
 - [V1: electronics](#v1-electronics-january-2026)
 - [V1: the whole arm](#v1-the-whole-arm)
+- [V1: section by section](#v1-section-by-section)
 - [V2 in CAD](#v2-in-cad)
 - [V2: the base gearbox](#v2-the-base-gearbox)
 - [V2: printing](#v2-printing-may-2026)
+- [V2: section by section](#v2-section-by-section)
 - [V2: finished](#v2-finished)
 
 ## V1 in CAD
@@ -47,7 +49,7 @@ in the [timeline](../TIMELINE.md), and the clips are in [videos](videos/README.m
 
 ## V1: the hand
 
-Three fingers, pulled closed by servos through tendons.
+Three fingers, pulled closed by servos through tendons. Why V2 doesn't have them is in [GRIPPER.md](GRIPPER.md).
 
 | ![Teal fingers on a black mount](images/build/2025-12-28_v1_hand_fingers.jpg) | ![CAD of the hand mount and its three servos](images/build/2025-12-31_v1_hand_cad.png) |
 |---|---|
@@ -101,6 +103,18 @@ Three fingers, pulled closed by servos through tendons.
 
 **Feb 7:** the whole arm with its hand.
 
+## V1: section by section
+
+Rendered from the CAD files.
+
+![V1 lying flat with each section in its own colour](images/cad/v1_whole_arm.png)
+
+**The whole arm:** base in red, then the three arm sections, then the hand
+
+| ![The three arm sections of V1 standing side by side](images/cad/v1_sections.png) | ![V1's hand with and without its frame](images/cad/v1_hand.png) |
+|---|---|
+| **The three sections**, from the shoulder to the forearm. The first one is lifted by the red part-gear | **The hand**, with its frame and without. The story is in [GRIPPER.md](GRIPPER.md) |
+
 ## V2 in CAD
 
 | ![Closed base case](images/build/2026-02-27_v2_base_case_cad.png) | ![Open lattice shoulder on the base](images/build/2026-04-22_v2_shoulder_cad.png) |
@@ -131,9 +145,13 @@ Three fingers, pulled closed by servos through tendons.
 |---|---|
 | **Apr 28:** the first full segment on its base | **Apr 28:** V1 on the left, V2 on the right |
 
-![Front view of a two-finger gripper](images/build/2026-05-03_v2_gripper_cad.png)
+| ![Front view of a two-finger gripper](images/build/2026-05-03_v2_gripper_cad.png) | ![The same gripper seen from the end](images/build/2026-05-03_v2_gripper_top_cad.png) |
+|---|---|
+| **May 3:** V2's gripper, with two prongs instead of V1's three fingers | **May 3:** the same gripper from above, with its servo in black |
 
-**May 3:** V2's gripper, with two fingers instead of V1's three
+| ![V2 in white next to V1 in black](images/build/2026-05-05_v1_and_v2_whole_cad.png) | ![The round seat a joint turns in](images/build/2026-05-07_v2_joint_seat_cad.png) |
+|---|---|
+| **May 5:** both whole arms, V2 in white and V1 in black | **May 7:** one of the joints, with the seat for its bearing in blue |
 
 ## V2: the base gearbox
 
@@ -184,6 +202,60 @@ The full story of this joint is in [BASE_GEARBOX.md](BASE_GEARBOX.md).
 | ![Smaller parts on a print bed next to a print time estimate](images/build/2026-05-17_v2_print_plate.png) | ![An arm shell and its side panels on a print bed](images/build/2026-05-17_v2_shell_print_plate.png) |
 |---|---|
 | **May 17:** one plate, about 122 g of plastic and 10 hours of printing | **May 17:** an arm shell and its sides |
+
+## V2: section by section
+
+From the shoulder down to the prongs. The photos are all from September 30, and the renders come from the CAD files.
+
+![V2 lying flat with each section in its own colour](images/cad/v2_whole_arm.png)
+
+**The whole arm:** base in red, shoulder section in grey, elbow-to-wrist link in yellow, forearm in teal, gripper in pink
+
+### Shoulder section
+
+| ![The shoulder section closed and open](images/cad/v2_shoulder_section.png) | ![The printed shoulder section with its wiring](images/build/2026-09-30_v2_shoulder_section.jpg) |
+|---|---|
+| Closed, and with its cover off. It holds two servos, one for the shoulder and one for the elbow, with belt pulleys in red | The real one, with both servos wired up |
+
+| ![The shoulder section seen from the front with its cover off](images/build/2026-05-05_v2_shoulder_inside_cad.png) | ![A pulley cut through to show its teeth](images/build/2026-07-31_v2_pulley_section_cad.png) |
+|---|---|
+| **May 5:** the empty shell, with the slots that hold the servo boxes | **Jul 31:** cut through one of the belt pulleys |
+
+### Elbow-to-wrist link
+
+![The elbow-to-wrist link closed and open](images/cad/v2_elbow_to_wrist_link.png)
+
+Closed, and with its cover off. The wrist servo sits at the elbow end, and belts carry its motion to the wrist, at the red pulley on the right
+
+![The printed elbow-to-wrist link on the bench](images/build/2026-09-30_v2_elbow_to_wrist_link.jpg)
+
+The real one. It's printed in two halves
+
+### Forearm
+
+![The forearm closed and open](images/cad/v2_forearm.png)
+
+Closed, and with its cover off. It's empty, which keeps the far end of the arm light. The ring on the right is where the gripper locks on
+
+![The printed forearm on the bench](images/build/2026-09-30_v2_forearm.jpg)
+
+The real one, with the gripper on its end
+
+### Gripper
+
+| ![The gripper from the front and at an angle](images/cad/v2_gripper.png) | ![The gripper from behind, with two gears meshing](images/cad/v2_gripper_gears.png) |
+|---|---|
+| The gripper in CAD | The two gears that move the prongs |
+
+| ![The gripper with pink fingertips](images/build/2026-09-30_v2_gripper_side.jpg) | ![The gripper holding a plastic bottle](images/build/2026-09-30_v2_gripper_holding_bottle.jpg) |
+|---|---|
+| On the arm, with balloon stretched over the prongs | Holding a bottle |
+
+### Battery
+
+![The battery's vented lid and its bracket](images/cad/v2_battery_parts.png)
+
+The battery box's vented lid, and the bracket that holds it
 
 ## V2: finished
 

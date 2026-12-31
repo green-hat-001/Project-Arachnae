@@ -39,6 +39,7 @@ the iteration folder is its version.
 |---|---|
 | `assemblies/` | `Full_arm_v1/v2`, `Shoulder_v1/v2/v3`, `Elbow_v1/v2`, `Base_cycloidal_gearbox_v1/v2`, `Gripper_and_forearm_v2`, `Hand_module_ESP32CAM` (the first hand, built around an ESP32-CAM before I moved the camera onto the XIAO) |
 | `printed_parts/` | the printable parts by segment: `base/`, `shoulder/`, `upper_arm/`, `elbow/`, `forearm/`, `gripper/`, `battery/`, `misc/` |
+| `printed_parts/gripper/` | changed from RobotDigg's RC2SR two-finger gripper to take an ST3215 and fit my forearm ([GRIPPER.md](../docs/GRIPPER.md)) |
 | `pulleys/` | HTD3M timing pulleys and belts. The elbow pulley went from 40T to 38T and the forearm driver from 36T to 34T in July/August |
 | `base_drive/` | **the base gearbox story**, in the order I tried things (below) |
 | `tool_modules/pencil_module/` | a twist-on pencil tool for the gripper's quarter-turn mount. Designed, not printed yet |

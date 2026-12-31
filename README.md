@@ -25,14 +25,14 @@ that avoid the wearer's body.
 
 | | |
 |---|---|
-| **Mechanics** | Shoulder, elbow and wrist driven by ST3215 servos through HTD3M timing belts (6.7:1, 6:1, 2.25:1). The base, which lifts the whole arm, uses a self-locking worm stage into a 10:1 cycloidal reducer. Everything structural is printed in PETG. The gripper twist-locks on and off. |
+| **Mechanics** | Shoulder, elbow and wrist driven by ST3215 servos through HTD3M timing belts (6.7:1, 6:1, 2.25:1). The base, which lifts the whole arm, uses a self-locking worm stage into a 10:1 cycloidal reducer. Everything structural is printed in PETG. The gripper has two prongs and one servo, and twist-locks on and off ([why it isn't a hand](docs/GRIPPER.md)). |
 | **Electronics** | One Seeed XIAO ESP32-S3 Sense runs everything: five serial bus servos, the camera, Wi-Fi and the control pages. The servos connect to the board through just two resistors per bus. A 3S LiPo powers it. |
 | **Firmware** | Multi-turn motion on single-turn servos, inverse kinematics with a model of the wearer's body, seven taught poses, a grab state machine, and a safety layer that never trusts a servo write it hasn't read back. |
 | **Vision** | YOLOv8s on a laptop reads the hand camera, estimates the object's 3D position (calibrated to within about 3 cm), and sends it to the arm. Once all the calibration is complete, the YOLO model will run on the user's phone, which becomes the main processing hub for the AI, so no laptop is needed. The phone's battery life, and whether budget phones can run it, haven't been tested yet. |
 | **Testing** | The exact firmware compiles on a PC against a simulated servo bus, so every bug I find on the arm becomes a test first. |
 
 Read more: [system overview](docs/ARCHITECTURE.md) · [hardware](docs/HARDWARE.md) · [firmware](docs/FIRMWARE.md) ·
-[safety](docs/SAFETY.md) · [testing](docs/TESTING.md) · [vision](docs/VISION.md) ·
+[safety](docs/SAFETY.md) · [testing](docs/TESTING.md) · [vision](docs/VISION.md) · [gripper](docs/GRIPPER.md) ·
 [base gearbox](docs/BASE_GEARBOX.md) · [operating the arm](docs/OPERATING.md)
 
 ## The story
@@ -77,7 +77,7 @@ Then power the arm, join its `ARACHNAE` network and open `http://192.168.4.1/`. 
 ## History
 
 **V1** (Nov 2025 to Apr 2026): an Arduino Uno R4 driving a NEMA 23 stepper base, DS3218 servos, and a three-finger hand,
-my attempt at replicating a human hand, pulled by MG996R servos and rubber-band tendons. Its code is in [`archive/v1-arduino/`](archive/v1-arduino) and its CAD
+my attempt at replicating a human hand, pulled by MG996R servos and rubber-band tendons. V2 swapped it for a two-prong gripper ([why](docs/GRIPPER.md)). Its code is in [`archive/v1-arduino/`](archive/v1-arduino) and its CAD
 in [`cad/v1/`](cad/v1).
 
 ![V1 on the bench and worn, January 2026](docs/images/v1_bench_and_worn.jpg)

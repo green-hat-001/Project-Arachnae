@@ -149,3 +149,12 @@ its own hazard.
 **Decision.** At ≥ 95 % of its torque limit for 200 ms, a fast base move drops to a slow speed, and a slow one stops and
 holds.
 **Why.** The printed base gears break under shock load. Easing off before the limit protects them without a fault.
+
+### 21. Two prongs instead of a hand
+
+**Context.** V1's hand had three human-like fingers pulled by tendons. Each finger curled from a single pulley, but it was
+really hard to get an accurate grip.
+**Decision.** Replace the hand with a two-prong gripper driven by one servo.
+**Why.** That kind of finger needs five of them to grip well, and I had three. Prongs are a lot more rigid and simpler.
+**Outcome.** The gripper has picked up, carried and released objects on the real arm. The full story is in
+[GRIPPER.md](GRIPPER.md).
