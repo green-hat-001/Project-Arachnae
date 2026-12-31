@@ -4,9 +4,10 @@ The base is the joint I spent the most time on, and it still isn't solved. This 
 each way it failed, how I worked out why, and what I'd do next. The CAD for every stage is in
 [`cad/v2/base_drive/`](../cad/v2/base_drive).
 
-This gearbox is my design: the case, the 10:1 cycloidal reducer, the worm drive and the output. I printed and fitted every
-version, ran every test on the arm, and decided what to try next. From round 1 on, Claude, an AI assistant, did the FEA and
-the video measurements and made the CAD for the replacement parts ([How I used AI](../README.md#how-i-used-ai)).
+This gearbox is my design: the case, the 10:1 cycloidal reducer, the worm drive and the output. I drew the
+replacement parts I printed in Fusion, fitted every version, ran every test on the arm, and decided what to try next. Claude, an
+AI assistant, did the FEA and the video measurements, and made the FreeCAD versions of the replacement parts that are in the
+folder above until I add mine ([How I used AI](../README.md#how-i-used-ai)).
 
 ![The arm on the bench, base and servo holder on the left](images/base/01_arm_on_bench.jpg)
 

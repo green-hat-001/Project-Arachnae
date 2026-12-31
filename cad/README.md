@@ -55,6 +55,8 @@ arm, and it is where most of my time went. The full story is in [`docs/BASE_GEAR
 | `servo_holder_v2/` | built | a stiff servo holder that clamps flat to the case, lightened 14 % with topology optimisation |
 | `cycloid_gearbox/` | built | the two cycloidal discs, and the one-piece double cam that replaced two separately pinned cams |
 
+The files in these folders are Claude's FreeCAD versions. The parts I printed were my own Fusion versions, which I'll add.
+
 Each folder has its own README with the geometry, checks and printing notes.
 
 ## Frames and units

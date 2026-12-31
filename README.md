@@ -40,7 +40,7 @@ Read more: [system overview](docs/ARCHITECTURE.md) · [hardware](docs/HARDWARE.m
 I've used Claude, an AI assistant, on this project since September 2026.
 
 **Mine:** the idea, all of V1, and V2's design and firmware, including the base gearbox: its case, the 10:1 cycloidal
-reducer, the worm drive and the output. I did the printing, assembly, wiring and soldering, set up and
+reducer, the worm drive, the output, and the replacement parts I printed, which I drew in Fusion. I did the printing, assembly, wiring and soldering, set up and
 calibrated the camera and gripper by hand, and ran every test on the real arm. I decided what to build, what to try next
 and when to stop.
 
@@ -48,9 +48,9 @@ and when to stop.
 
 - **Firmware.** I wrote the firmware. Claude helped with the final bug fixes, the simulator tests and the comments.
 - **Vision.** Comparing the detection models and working out the calibration numbers from my recordings.
-- **Base gearbox repairs.** When the worm stage kept breaking, I tested each fix on the arm and worked out what to change
-  next. Claude did the FEA, because none of the CAD apps I use had a solver, measured my test videos, and made the CAD for
-  the replacement worms, gears, holder, brackets and double cam.
+- **Base gearbox.** Claude did the FEA, because none of the CAD apps I use had a solver, and measured my test videos. It also
+  made FreeCAD versions of the replacement parts, which are the files in [`cad/v2/base_drive/`](cad/v2/base_drive) for now.
+  My Fusion versions, the ones I printed, will be added.
 - **Notes and this repo.** Writing up the docs and timeline from my logs, and organising the files.
 
 **V3 so far is Claude's rough proof of concept.** The idea is mine; Claude made the models and simulations in
