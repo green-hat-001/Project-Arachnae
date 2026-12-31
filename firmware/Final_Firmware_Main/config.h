@@ -251,8 +251,8 @@
 // being shaken), the gripper alone is clean, and all five on one junction
 // fail (base/elbow never answer, the rest mostly garbled). So the gripper
 // gets its OWN junction on a second UART (Serial2), wired exactly like
-// the first: TX through 300R to the node, RX through 10k to the node,
-// gripper data wire on the node. No pull-up: TX idles high through the 300R.
+// the first: TX through 10k to the node, RX through 300R to the node,
+// gripper data wire on the node. No pull-up: TX idles high through the 10k.
 // Set GRIPPER_OWN_BUS 0 to put the gripper back on the main bus (e.g. once
 // a proper driver board replaces the resistor junction).
 #define GRIPPER_OWN_BUS   1
