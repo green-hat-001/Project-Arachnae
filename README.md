@@ -55,7 +55,7 @@ Read more: [system overview](docs/ARCHITECTURE.md) · [hardware](docs/HARDWARE.m
 |---|---|
 | [`firmware/`](firmware) | the arm's firmware (PlatformIO, C++), the servo ID tool and the simulator |
 | [`vision/`](vision) | the laptop vision pipeline (Python, ONNX Runtime) |
-| [`cad/`](cad) | all CAD for V1 and V2: STEP assemblies and print files, plus the V3 proof of concept ([index](cad/README.md), [rename log](cad/RENAMES.md)) |
+| [`cad/`](cad) | all CAD for V1 and V2: STEP assemblies, print files and the base gearbox iterations, plus the V3 proof of concept ([index](cad/README.md), [rename log](cad/RENAMES.md)) |
 | [`docs/`](docs) | how everything works, and why ([index](docs/README.md)), with a [build gallery](docs/GALLERY.md) and [videos](docs/videos/README.md) |
 | [`archive/`](archive) | the V1 Arduino code and the first V2 code |
 

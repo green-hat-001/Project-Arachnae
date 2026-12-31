@@ -142,7 +142,7 @@ not a base, so it is now `cad/v1/assemblies/V1_full_arm_assembly_v2.*`.
 | `Project arachnae/Base/Beariing Cage.3mf` | `cad/v2/printed_parts/base/Base_bearing_cage.3mf` | 2026-05-22 | typo fixed |
 | `Project arachnae/Base/Cover.3mf` | `cad/v2/printed_parts/base/Base_cover.3mf` | 2026-05-22 |  |
 | `Project arachnae/Base/Output.step` | `cad/v2/printed_parts/base/Base_output.step` | 2026-06-07 |  |
-| `Project arachnae/Base/Servo Casing for mount.3mf` | `cad/v2/printed_parts/base/Base_servo_casing_v1.3mf` | 2026-05-24 | renamed; replaced by a stiffer holder in October |
+| `Project arachnae/Base/Servo Casing for mount.3mf` | `cad/v2/printed_parts/base/Base_servo_casing_v1.3mf` | 2026-05-24 | renamed; replaced by cad/v2/base_drive/servo_holder_v2 |
 | `Project arachnae/Base/TPU Gasket.3mf` | `cad/v2/printed_parts/base/Base_TPU_gasket.3mf` | 2026-05-23 |  |
 | `Project arachnae/Misc/Axle bracings/Axle brace 2 way.3mf` | `cad/v2/printed_parts/misc/Axle_brace_2_way.3mf` | 2026-06-07 |  |
 | `Project arachnae/Misc/Axle bracings/Axle brace 3 way.3mf` | `cad/v2/printed_parts/misc/Axle_brace_3_way.3mf` | 2026-06-07 |  |
@@ -177,11 +177,81 @@ not a base, so it is now `cad/v1/assemblies/V1_full_arm_assembly_v2.*`.
 | `Misc/Belt Generator.3mf` | `cad/v2/pulleys/HTD3M_belt_v1.3mf` | 2026-05-31 | renamed from 'Belt Generator' |
 | `Misc/Belt Generator(2).3mf` | `cad/v2/pulleys/HTD3M_belt_v2.3mf` | 2026-06-02 | renamed from 'Belt Generator(2)' |
 | `Misc/Elbow v21kmjknkn.3mf` | `cad/v2/pulleys/Elbow_HTD3M_pulley_v2.1.3mf` | 2026-06-02 | renamed from 'Elbow v21kmjknkn' |
+| `CAD/servo_holder_v2/Servo_holder_v2.step` | `cad/v2/base_drive/servo_holder_v2/Servo_holder_v2.step` | 2026-10-02 |  |
+| `CAD/servo_holder_v2/Servo_backplate_v2.step` | `cad/v2/base_drive/servo_holder_v2/Servo_backplate_v2.step` | 2026-10-02 |  |
+| `CAD/servo_holder_v2/Servo_holder_v2_print.stl` | `cad/v2/base_drive/servo_holder_v2/Servo_holder_v2_print.stl` | 2026-10-02 |  |
+| `CAD/servo_holder_v2/Servo_backplate_v2_print.stl` | `cad/v2/base_drive/servo_holder_v2/Servo_backplate_v2_print.stl` | 2026-10-02 |  |
+| `CAD/servo_holder_v2/README.md` | `cad/v2/base_drive/servo_holder_v2/README.md` | 2026-10-02 |  |
+| `CAD/servo_holder_v2/Servo_holder_v2_solid.step` | `cad/v2/base_drive/servo_holder_v2/Servo_holder_v2_solid.step` | 2026-10-02 |  |
+| `CAD/servo_holder_v2/Servo_holder_v2_solid_print.stl` | `cad/v2/base_drive/servo_holder_v2/Servo_holder_v2_solid_print.stl` | 2026-10-02 |  |
+| `CAD/servo_holder_v2/renders/1_fitted_top.png` | `cad/v2/base_drive/servo_holder_v2/renders/1_fitted_top.png` | 2026-10-02 |  |
+| `CAD/servo_holder_v2/renders/2_fitted_below.png` | `cad/v2/base_drive/servo_holder_v2/renders/2_fitted_below.png` | 2026-10-02 |  |
+| `CAD/servo_holder_v2/renders/3_holder_back_and_pockets.png` | `cad/v2/base_drive/servo_holder_v2/renders/3_holder_back_and_pockets.png` | 2026-10-02 |  |
+| `CAD/servo_holder_v2/renders/4_holder_underside_pockets.png` | `cad/v2/base_drive/servo_holder_v2/renders/4_holder_underside_pockets.png` | 2026-10-02 |  |
+| `CAD/servo_holder_v2/renders/5_topology_optimisation_slices.png` | `cad/v2/base_drive/servo_holder_v2/renders/5_topology_optimisation_slices.png` | 2026-10-02 |  |
+| `CAD/servo_holder_v2/renders/solid_version/1_top_servo_side.png` | `cad/v2/base_drive/servo_holder_v2/renders/solid_version/1_top_servo_side.png` | 2026-10-02 |  |
+| `CAD/servo_holder_v2/renders/solid_version/2_from_below.png` | `cad/v2/base_drive/servo_holder_v2/renders/solid_version/2_from_below.png` | 2026-10-02 |  |
+| `CAD/servo_holder_v2/renders/solid_version/3_below_back_plate.png` | `cad/v2/base_drive/servo_holder_v2/renders/solid_version/3_below_back_plate.png` | 2026-10-02 |  |
+| `CAD/base_worm_4start/Worm_4start.step` | `cad/v2/base_drive/1_worm_4start/Worm_4start.step` | 2026-09-30 |  |
+| `CAD/base_worm_4start/Worm_4start.stl` | `cad/v2/base_drive/1_worm_4start/Worm_4start.stl` | 2026-09-30 |  |
+| `CAD/base_worm_4start/Gear_20T_4start.step` | `cad/v2/base_drive/1_worm_4start/Gear_20T_4start.step` | 2026-09-30 |  |
+| `CAD/base_worm_4start/Gear_20T_4start.stl` | `cad/v2/base_drive/1_worm_4start/Gear_20T_4start.stl` | 2026-09-30 |  |
+| `CAD/base_worm_4start/README.md` | `cad/v2/base_drive/1_worm_4start/README.md` | 2026-10-01 |  |
+| `CAD/base_worm_4start/Gear_20T_4start_stub.step` | `cad/v2/base_drive/1_worm_4start/Gear_20T_4start_stub.step` | 2026-10-01 |  |
+| `CAD/base_worm_4start/Gear_support_bracket.step` | `cad/v2/base_drive/1_worm_4start/Gear_support_bracket.step` | 2026-10-01 |  |
+| `CAD/base_worm_4start/Gear_20T_4start_stub.stl` | `cad/v2/base_drive/1_worm_4start/Gear_20T_4start_stub.stl` | 2026-10-01 |  |
+| `CAD/base_worm_4start/Gear_support_bracket.stl` | `cad/v2/base_drive/1_worm_4start/Gear_support_bracket.stl` | 2026-10-01 |  |
+| `CAD/base_worm_2start/Gear_10T_2start_stub.step` | `cad/v2/base_drive/2_worm_2start_and_face_gear/Gear_10T_2start_stub.step` | 2026-10-02 |  |
+| `CAD/base_worm_2start/Gear_10T_2start_stub.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/Gear_10T_2start_stub.stl` | 2026-10-02 |  |
+| `CAD/base_worm_2start/Worm_2start.step` | `cad/v2/base_drive/2_worm_2start_and_face_gear/Worm_2start.step` | 2026-10-02 |  |
+| `CAD/base_worm_2start/Worm_2start.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/Worm_2start.stl` | 2026-10-02 |  |
+| `CAD/base_worm_2start/Worm_2start_v2.step` | `cad/v2/base_drive/2_worm_2start_and_face_gear/Worm_2start_v2.step` | 2026-10-02 |  |
+| `CAD/base_worm_2start/Worm_2start_v2_print.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/Worm_2start_v2_print.stl` | 2026-10-02 |  |
+| `CAD/base_worm_2start/Gear_10T_2start_throated.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/Gear_10T_2start_throated.stl` | 2026-10-03 |  |
+| `CAD/base_worm_2start/README.md` | `cad/v2/base_drive/2_worm_2start_and_face_gear/README.md` | 2026-10-05 |  |
+| `CAD/base_worm_2start/Gear_10T_2start_throated_bore12.5.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/Gear_10T_2start_throated_bore12.5.stl` | 2026-10-04 |  |
+| `CAD/base_worm_2start/Face_gear_20T_2start.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/Face_gear_20T_2start.stl` | 2026-10-04 |  |
+| `CAD/base_worm_2start/Face_gear_20T_2start_print.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/Face_gear_20T_2start_print.stl` | 2026-10-04 |  |
+| `CAD/base_worm_2start/Face_gear_20T_2start_v2.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/Face_gear_20T_2start_v2.stl` | 2026-10-05 |  |
+| `CAD/base_worm_2start/Face_gear_20T_2start_v2_print.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/Face_gear_20T_2start_v2_print.stl` | 2026-10-05 |  |
+| `CAD/base_worm_2start/thrust_washers/Thrust_washer_0.5mm.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/thrust_washers/Thrust_washer_0.5mm.stl` | 2026-10-03 |  |
+| `CAD/base_worm_2start/thrust_washers/Thrust_washer_1.0mm.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/thrust_washers/Thrust_washer_1.0mm.stl` | 2026-10-03 |  |
+| `CAD/base_worm_2start/thrust_washers/Thrust_washer_1.6mm.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/thrust_washers/Thrust_washer_1.6mm.stl` | 2026-10-03 |  |
+| `CAD/base_worm_2start/thrust_washers/Thrust_washer_1.7mm.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/thrust_washers/Thrust_washer_1.7mm.stl` | 2026-10-03 |  |
+| `CAD/base_worm_2start/thrust_washers/Thrust_washer_1.8mm.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/thrust_washers/Thrust_washer_1.8mm.stl` | 2026-10-03 |  |
+| `CAD/base_worm_2start/thrust_washers/Thrust_washer_1.9mm.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/thrust_washers/Thrust_washer_1.9mm.stl` | 2026-10-03 |  |
+| `CAD/base_worm_2start/thrust_washers/Thrust_washer_2.0mm.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/thrust_washers/Thrust_washer_2.0mm.stl` | 2026-10-03 |  |
+| `CAD/base_worm_2start/gear_bracket_4arm/Gear_support_bracket_4arm.step` | `cad/v2/base_drive/2_worm_2start_and_face_gear/gear_bracket_4arm/Gear_support_bracket_4arm.step` | 2026-10-04 |  |
+| `CAD/base_worm_2start/gear_bracket_4arm/Gear_support_bracket_4arm_print.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/gear_bracket_4arm/Gear_support_bracket_4arm_print.stl` | 2026-10-04 |  |
+| `CAD/base_worm_2start/gear_bracket_4arm/top_view.png` | `cad/v2/base_drive/2_worm_2start_and_face_gear/gear_bracket_4arm/top_view.png` | 2026-10-04 |  |
+| `CAD/base_worm_2start/gear_bracket_4arm/README.md` | `cad/v2/base_drive/2_worm_2start_and_face_gear/gear_bracket_4arm/README.md` | 2026-10-04 |  |
+| `CAD/base_worm_2start/face_gen/slices_20T.png` | `cad/v2/base_drive/2_worm_2start_and_face_gear/face_gen/slices_20T.png` | 2026-10-04 |  |
+| `CAD/base_cycloid_gearbox/Double_cam.step` | `cad/v2/base_drive/cycloid_gearbox/Double_cam.step` | 2026-10-04 |  |
+| `CAD/base_cycloid_gearbox/Double_cam_print.stl` | `cad/v2/base_drive/cycloid_gearbox/Double_cam_print.stl` | 2026-10-04 |  |
+| `CAD/base_cycloid_gearbox/README.md` | `cad/v2/base_drive/cycloid_gearbox/README.md` | 2026-10-04 |  |
+| `CAD/base_cycloid_gearbox/Cycloid_1.step` | `cad/v2/base_drive/cycloid_gearbox/Cycloid_1.step` | 2026-10-04 |  |
+| `CAD/base_cycloid_gearbox/Cycloid_1_print.stl` | `cad/v2/base_drive/cycloid_gearbox/Cycloid_1_print.stl` | 2026-10-04 |  |
+| `CAD/base_cycloid_gearbox/Cycloid_2.step` | `cad/v2/base_drive/cycloid_gearbox/Cycloid_2.step` | 2026-10-04 |  |
+| `CAD/base_cycloid_gearbox/Cycloid_2_print.stl` | `cad/v2/base_drive/cycloid_gearbox/Cycloid_2_print.stl` | 2026-10-04 |  |
+| `CAD/base_cycloid_gearbox/renders/cycloid_exploded.png` | `cad/v2/base_drive/cycloid_gearbox/renders/cycloid_exploded.png` | 2026-10-04 |  |
+| `CAD/base_cycloid_gearbox/renders/cycloid_section.png` | `cad/v2/base_drive/cycloid_gearbox/renders/cycloid_section.png` | 2026-10-04 |  |
+| `CAD/pencil_module/tool_receiver.step` | `cad/v2/tool_modules/pencil_module/tool_receiver.step` | 2026-10-06 |  |
+| `CAD/pencil_module/tool_receiver.stl` | `cad/v2/tool_modules/pencil_module/tool_receiver.stl` | 2026-10-06 |  |
+| `CAD/pencil_module/pencil_module.step` | `cad/v2/tool_modules/pencil_module/pencil_module.step` | 2026-10-06 |  |
+| `CAD/pencil_module/pencil_module.stl` | `cad/v2/tool_modules/pencil_module/pencil_module.stl` | 2026-10-06 |  |
+| `CAD/pencil_module/pencil_collet_ring.step` | `cad/v2/tool_modules/pencil_module/pencil_collet_ring.step` | 2026-10-06 |  |
+| `CAD/pencil_module/pencil_collet_ring.stl` | `cad/v2/tool_modules/pencil_module/pencil_collet_ring.stl` | 2026-10-06 |  |
+| `CAD/pencil_module/gripper_spigot.step` | `cad/v2/tool_modules/pencil_module/gripper_spigot.step` | 2026-10-06 |  |
+| `CAD/pencil_module/gripper_spigot.stl` | `cad/v2/tool_modules/pencil_module/gripper_spigot.stl` | 2026-10-06 |  |
+| `CAD/pencil_module/pencil_paint.stl` | `cad/v2/tool_modules/pencil_module/pencil_paint.stl` | 2026-10-06 |  |
+| `CAD/pencil_module/pencil_wood.stl` | `cad/v2/tool_modules/pencil_module/pencil_wood.stl` | 2026-10-06 |  |
+| `CAD/pencil_module/pencil_graphite.stl` | `cad/v2/tool_modules/pencil_module/pencil_graphite.stl` | 2026-10-06 |  |
+| `CAD/pencil_module/README.md` | `cad/v2/tool_modules/pencil_module/README.md` | 2026-10-06 |  |
 | `Base V3 Drawing v1.pdf` | `cad/v1/drawings/V1_base_v3_drawing.pdf` | 2026-01-23 | the third V1 base; not the V3 arm |
 | `Project arachnae/Shoulder Casing Cover V2.step` | `cad/v2/printed_parts/shoulder/Shoulder_casing_cover_v2.step` | 2026-08-29 |  |
 | `Project arachnae/Base/Helical V2.step` | `cad/v2/printed_parts/base/Base_helical_gear_v2.step` | 2026-09-03 |  |
 | `Project arachnae/Base/Base case V2.step` | `cad/v2/printed_parts/base/Base_case_v2.step` | 2026-09-10 |  |
-| `Project arachnae/Base/Servo holder V2.step` | `cad/v2/printed_parts/base/Base_servo_holder_original.step` | 2026-09-24 | renamed: this is the holder that rocked |
+| `Project arachnae/Base/Servo holder V2.step` | `cad/v2/printed_parts/base/Base_servo_holder_original.step` | 2026-09-24 | renamed: this is the holder that rocked, not `base_drive/servo_holder_v2/`, which replaced it |
 
 ## Not in the repo
 

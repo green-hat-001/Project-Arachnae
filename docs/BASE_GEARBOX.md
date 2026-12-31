@@ -1,8 +1,8 @@
 # The base gearbox
 
 The base is the joint I spent the most time on, and it still isn't solved. This is the full story: what I built,
-each way it failed, how I worked out why, and what I'd do next. The CAD for the gearbox I
-started from is in [`cad/v2/assemblies/`](../cad/v2/assemblies) and [`cad/v2/printed_parts/base/`](../cad/v2/printed_parts/base).
+each way it failed, how I worked out why, and what I'd do next. The CAD for every stage is in
+[`cad/v2/base_drive/`](../cad/v2/base_drive).
 
 This gearbox is my design: the case, the 10:1 cycloidal reducer, the worm drive and the output. I drew the
 replacement parts I printed in Fusion, fitted every version, ran every test on the arm, and decided what to try next. Claude, an
