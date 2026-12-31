@@ -9,4 +9,8 @@ Older code, kept so the history of the project is visible. None of it runs the c
 | `v2-esp32/` | May to Aug 2026 | The first V2 code: ESP32 arm firmware with IK and a teach page, a separate ESP32-CAM streaming sketch, and laptop tools (`arachnae_setup.py` set servo IDs and modes through a Waveshare servo driver board over USB; `cv_pipeline.py` was the first YOLO detector). | I merged the camera onto the arm's own XIAO ESP32-S3 Sense, replaced the Waveshare driver board with a two-resistor splice on the bus after the board stopped talking to the servos in mid-September, and rebuilt the servo layer around non-blocking motion and verified writes. |
 | `v2-base-multiturn-test/` | Sep 2026 | The Python bench script I used to prove the ST3215 could turn continuously and to track it across revolutions, with its own changelog. | Its approach (Mode 0 plus a software revolution counter plus wheel-mode legs) went into the firmware's `servo_control.h`. |
 
+`v1-arduino/voice_and_tracking.py` (February 2026) is the voice control script. It listens to a microphone, and saying an
+object's name makes that object the camera's target. I reused it for V2's voice commands. The copy here is the V1 version, so it
+talks to the Arduino over USB and only listens for object names.
+
 Credentials in these files are replaced with placeholders.

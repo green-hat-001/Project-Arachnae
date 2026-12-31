@@ -36,7 +36,7 @@ to October 2026.
 | **Mechanics** | Shoulder, elbow and wrist driven by ST3215 servos through HTD3M timing belts (6.7:1, 6:1, 2.25:1). The base, which lifts the whole arm, uses a self-locking worm stage into a 10:1 cycloidal reducer. Everything structural is printed in PETG. The gripper has two prongs and one servo, and twist-locks on and off ([why it isn't a hand](docs/GRIPPER.md)). |
 | **Electronics** | One Seeed XIAO ESP32-S3 Sense runs everything: five serial bus servos, the camera, Wi-Fi and the control pages. The servos connect to the board through just two resistors per bus. A 3S LiPo powers it. |
 | **Firmware** | Multi-turn motion on single-turn servos, inverse kinematics with a model of the wearer's body, seven taught poses, a grab state machine, and a safety layer that never trusts a servo write it hasn't read back. |
-| **Voice control** | My phone's microphone listens for key words, and the arm does the matching action, such as gripping or letting go. |
+| **Voice control** | My phone's microphone listens for key words, and the arm does the matching action, such as gripping or letting go. It started with [this V1 script](archive/v1-arduino/voice_and_tracking.py). |
 | **Vision** | YOLOv8s on a laptop reads the hand camera, estimates the object's 3D position (within about 3 cm, calibrated for one bottle so far), and sends it to the arm. Once all the calibration is complete, the YOLO model will run on the user's phone, which becomes the main processing hub for the AI, so no laptop is needed. The phone's battery life, and whether budget phones can run it, haven't been tested yet. |
 | **Testing** | The exact firmware compiles on a PC against a simulated servo bus, so every bug I find on the arm becomes a test first. |
 

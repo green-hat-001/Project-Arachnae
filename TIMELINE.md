@@ -58,6 +58,8 @@ and MG996R servos pulling rubber-band tendons in a three-finger hand, through a 
 ### February to April 2026
 - **Feb 1:** first camera test: picking out a colour in the camera picture on my laptop.
 - **Feb 1–6:** 15T, 20T and 30T pulleys, top cover and lock, a servo housing bracket.
+- **Feb 6:** a laptop script for voice control: say an object's name and the camera tracks it
+  ([`voice_and_tracking.py`](archive/v1-arduino/voice_and_tracking.py)).
 - **Feb 7:** the whole arm together, with its hand.
 - **Feb 24:** created the GitHub repo and exported the full V1 assembly (`cad/v1/assemblies/V1_full_arm_assembly_v1.step`).
 - **Mar 2:** pulley generator experiments (`cad/v1/pulley_experiments/`).
