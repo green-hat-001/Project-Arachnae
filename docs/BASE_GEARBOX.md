@@ -5,8 +5,8 @@ each way it failed, how I worked out why, and what I'd do next. The CAD for ever
 [`cad/v2/base_drive/`](../cad/v2/base_drive).
 
 This gearbox is my design: the case, the 10:1 cycloidal reducer, the worm drive and the output. I drew the
-replacement parts I printed in Fusion, fitted every version, ran every test on the arm, and decided what to try next. Claude, an
-AI assistant, did the FEA and the video measurements ([AI Disclosure](../README.md#ai-disclosure)).
+replacement parts I printed in Fusion, fitted every version, ran every test on the arm, and decided what to try next. I also wrote
+the video tracking. Claude, an AI assistant, helped with the FEA ([AI Disclosure](../README.md#ai-disclosure)).
 
 ![The arm on the bench, base and servo holder on the left](images/base/01_arm_on_bench.jpg)
 
@@ -105,7 +105,7 @@ being destroyed, which told me something was still letting the teeth separate.
 
 ### Diagnosis B: the servo holder rocks at every skip
 
-I filmed the base from the side while it skipped (5.4 s, handheld, with sound). From that clip, a script Claude wrote
+I filmed the base from the side while it skipped (5.4 s, handheld, with sound). From that clip, an OpenCV script I wrote
 measured the **relative rotation** between parts, which cancels the camera's own movement: it tracked 150 feature points
 per region through all 162 frames with optical flow, fitted a rigid rotation per region per frame, and subtracted the
 case's rotation from the holder's. The audio loudness was computed separately, in 50 ms windows.
@@ -125,7 +125,7 @@ cheeks hugging the worm cradle, and a 7 mm back plate.
 
 ![New holder fitted](images/base/13_new_holder_fitted_top.png)
 
-No FEA package was installed, so Claude wrote a small one in Python: it voxelised the holder at 1.5 mm (13,198 voxels, within 0.1 % of
+No FEA package was installed, so I used a small solver in Python. Claude wrote the first version and I rewrote it. It voxelised the holder at 1.5 mm (13,198 voxels, within 0.1 % of
 the CAD volume), 8-node brick elements, PETG E = 2000 MPa, an algebraic-multigrid preconditioned solver. It was checked
 on a bar in tension (within 2 % of FL/EA). The loads come from the arm: about 200 N of axial thrust on the
 worm and 88 to 94 N sideways and radial, in four load cases. A SIMP topology optimisation (keep 30 % of the
