@@ -19,6 +19,10 @@ The camera is in the gripper. The idea: the arm sees an object, works out where 
 it on my phone (it would be in my pocket anyway), but my phone's hotspot isolates its clients, so the phone couldn't
 reach the arm. The laptop joins the arm's own access point and gets internet from the phone over USB.
 
+**Next: the phone.** Once all the calibration is complete, the YOLO model will run on the user's phone, which becomes the
+main processing hub for the AI, so the user won't need a laptop. The phone's battery life, and whether budget phones can
+run it, haven't been tested yet.
+
 ## Safety
 
 - **Dry run by default.** Without `--auto` the pipeline only reports what it sees (`cv_obs`, about 5 Hz). The `/test`

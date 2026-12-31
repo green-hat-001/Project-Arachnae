@@ -8,7 +8,7 @@ those entries to what the files show. The repo itself was reorganised and pushed
 the dates the work was done; this file is.
 
 "I" covers work I did with Claude, an AI assistant, from September 2026 on. Who did what is in
-[How I used AI](README.md#how-i-used-ai).
+the [AI Disclosure](README.md#ai-disclosure).
 
 Pictures from the build are in the [gallery](docs/GALLERY.md).
 

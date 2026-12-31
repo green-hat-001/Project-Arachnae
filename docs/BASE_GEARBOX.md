@@ -6,8 +6,7 @@ each way it failed, how I worked out why, and what I'd do next. The CAD for ever
 
 This gearbox is my design: the case, the 10:1 cycloidal reducer, the worm drive and the output. I drew the
 replacement parts I printed in Fusion, fitted every version, ran every test on the arm, and decided what to try next. Claude, an
-AI assistant, did the FEA and the video measurements, and made the FreeCAD versions of the replacement parts that are in the
-folder above until I add mine ([How I used AI](../README.md#how-i-used-ai)).
+AI assistant, did the FEA and the video measurements ([AI Disclosure](../README.md#ai-disclosure)).
 
 ![The arm on the bench, base and servo holder on the left](images/base/01_arm_on_bench.jpg)
 
@@ -29,7 +28,7 @@ ST3215 servo → worm (on the servo horn) → worm gear (on a 5 mm steel rod) �
 ```
 
 I chose a worm on purpose. A worm with a low lead angle **self-locks**: when torque is cut (E-STOP, an over-the-air
-update, the 12 V switch), the arm holds instead of falling and spinning the servo backwards. Backdriving an ST3215
+update, unplugging the battery), the arm holds instead of falling and spinning the servo backwards. Backdriving an ST3215
 turns its motor into a generator, which can kill its driver board. That rule (never backdrive a servo) shapes a lot
 of this design.
 

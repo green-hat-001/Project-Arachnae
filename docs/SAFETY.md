@@ -4,8 +4,8 @@ This arm is worn on the body, is about 1 m long and weighs just under 1 kg. Ever
 
 ## The rules I work by
 
-1. **The physical 12 V cutoff switch is the primary stop.** Nothing moves unless someone is at it. The firmware
-   E-STOP is the backup.
+1. **Unplugging the battery is the primary stop.** There is no separate power switch, so nothing moves unless someone
+   can reach the plug. The firmware E-STOP is the backup.
 2. **Never move the arm by hand.** Forcing an ST3215's output shaft turns its motor into a generator and can destroy the
    servo's internal driver board. Every pose is reached by commanding it: jog, then Set. That is why the firmware has
    *Set this position as 0* instead of "power up in a hand-placed pose", and why the old hand-teaching mode is off-limits.

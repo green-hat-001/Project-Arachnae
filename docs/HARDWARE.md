@@ -27,11 +27,10 @@ All structural parts are printed in PETG on a Bambu Lab A1 with a 0.4 mm nozzle.
 |---|---|---|
 | Seeed Studio XIAO ESP32-S3 Sense | 1 | the only computer on the arm: servos, camera, Wi-Fi, web pages. OPI PSRAM holds the camera frames. |
 | OV2640 camera (on the XIAO Sense board) | 1 | mounted at the gripper |
-| Feetech/Waveshare ST3215 serial bus servo, 12 V | 5 | position feedback, 4096 steps per turn, readable load/voltage/temperature, ~2.9 N·m stall |
-| 3S LiPo, 11.1 V, 4200 mAh, 35C | 1 | runs everything |
+| Feetech/Waveshare ST3215 serial bus servo, 12 V | 5 | position feedback, 4096 steps per turn, readable load/voltage/temperature, ~2.9 N·m stall. A letdown: its multi-turn mode never worked for me, so I had to do multi-turn in software |
+| 3S LiPo, 11.1 V, 4200 mAh, 35C | 1 | runs everything. I unplug it to turn the arm off |
 | DC-DC buck converter to 3.3 V | 1 | feeds the XIAO's 3V3 pin |
 | Resistors: 300 Ω and 10 kΩ | 2 of each | one pair per bus junction (below) |
-| Physical cutoff switch on the 12 V rail | 1 | the primary emergency stop |
 
 **Bus wiring.** The servos share one half-duplex data wire. I splice the ESP32 onto it with two resistors instead of a
 driver board:
@@ -67,5 +66,5 @@ loose during the first wear test).
 
 ## Cost
 
-All of V2's research and development, including printing filament, cost me about AED 1,000 (about USD 270).
+All of V2's research and development, including printing filament, cost me about AED 1,200 (about USD 330).
 A per-part breakdown, and a comparison with commercial powered arms, are still to come.

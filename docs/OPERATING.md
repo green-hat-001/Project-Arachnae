@@ -4,7 +4,7 @@ How I bring the arm up, calibrate it and teach it. Read [SAFETY.md](SAFETY.md) f
 
 ## Connect
 
-1. Power the arm from the 12 V switch. It boots **disarmed**; nothing moves.
+1. Plug in the battery. The arm boots **disarmed**; nothing moves.
 2. It tries the hotspot in `secrets.h` for 12 s. If that isn't there, it starts its own network, **`ARACHNAE`**, at
    **`http://192.168.4.1/`**. Every service starts either way.
 3. Open the landing page: live status plus links to **Teach & Control** (`/teach`), **Tests** (`/test`), the camera

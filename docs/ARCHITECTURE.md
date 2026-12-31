@@ -36,7 +36,7 @@ flowchart LR
 | Layer | What | Where |
 |---|---|---|
 | Mechanics | 1 m arm worn on the back, just under 1 kg. Base: worm + 10:1 cycloid. Shoulder, elbow, forearm: HTD3M timing belts. Twist-lock gripper. All PETG. | [HARDWARE.md](HARDWARE.md), [BASE_GEARBOX.md](BASE_GEARBOX.md), [`cad/`](../cad) |
-| Electronics | XIAO ESP32-S3 Sense, 5 × ST3215 on two resistor-spliced half-duplex buses, 3S LiPo, 3.3 V buck, 12 V cutoff switch | [HARDWARE.md](HARDWARE.md) |
+| Electronics | XIAO ESP32-S3 Sense, 5 × ST3215 on two resistor-spliced half-duplex buses, 3S LiPo, 3.3 V buck | [HARDWARE.md](HARDWARE.md) |
 | Firmware | header-only C++ on Arduino/ESP32: bus driver, multi-turn tracking, IK with a body model, teach mode, web pages, OTA | [FIRMWARE.md](FIRMWARE.md), [`firmware/`](../firmware) |
 | Safety | arm gate, verified writes, watchdogs, E-STOP, body-collision IK, taught envelope | [SAFETY.md](SAFETY.md) |
 | Testing | the real firmware compiled on a PC against a simulated servo bus, 940 checks | [TESTING.md](TESTING.md) |

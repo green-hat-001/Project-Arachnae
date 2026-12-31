@@ -14,7 +14,8 @@ earn in a year, and many users give them up.
 a residual limb.
 **Why.** It doesn't need a custom-fitted socket, it can be carried by the back, and anyone can try it on, which made it
 something I could actually build and test.
-**Outcome.** The arm has been worn, on me and held against my father, and has picked up and released an object.
+**Outcome.** The arm has been worn, on me and held against my father, and has picked up and released an object. Fixing the base would make
+this a genuinely usable daily work arm.
 
 ### 2. V1 → V2: serial bus servos instead of hobby servos and a stepper
 
@@ -23,7 +24,8 @@ pulling tendons in a three-finger hand.
 **Decision.** Rebuild around ST3215 serial bus servos.
 **Why.** Hobby PWM servos can't report where they are. The ST3215 reports position, load, voltage and temperature at
 any time and has a much higher torque ceiling, so the arm can know its own pose at power-up and protect itself.
-**Outcome.** The right call. Almost every safety feature in the firmware depends on reading the servos back.
+**Outcome.** Reading the servos back was the right call: almost every safety feature in the firmware depends on it. The
+ST3215 itself was a letdown. Its multi-turn mode never worked for me, so I had to do that in software (decision 6).
 
 ### 3. One board for everything
 
