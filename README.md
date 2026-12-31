@@ -1,53 +1,132 @@
-# Project-Arachnae
-A semi-opensource prosthetic aimed at making prosthetics more usable and accessable to people with a tight budget and/or in developing countries. This project was started as passion project to experiment on a freind of mine who doesn't have an arm. Then as the project developed it became a vision to make these prosthetic more accessable and more usable compared to the super expensive ones out there that dont really have much functionalty built into them. 
+# Project Arachnae
 
-The main step file has been compressed due to its size of CAD model. Below is the link to veiw the file in the browser as again the file is way too big to upload to github. You can download .f3d or any other file types from the below link.
--> https://a360.co/4daP7HM
+**A low-cost robotic arm you wear on your back, with a camera in its hand.**
 
-**How to use:**
-- The user will wear a backplate that houses the arm. When the user turns on the arm a preloaded script automatically runs. Then the user can voice out commands like, "Top right cup" and the ML model built into the arm will use the camera mounted on the hand to search for a cup in the "top right" of the user. The camera also serves as a method for the hand to determine the optimal grip for the object.
+Project Arachnae started because I wanted Doctor Octopus's arms. Then it became something for a friend of mine who
+doesn't have an arm, and from there a goal: make an assistive arm that people on a tight budget, or in developing countries, could actually build, adapt and
+repair. V2 cost me about AED 1,200 (about USD 330) to develop, filament included.
 
-- <img width="2145" height="1792" alt="1770411682987 (1)" src="https://github.com/user-attachments/assets/ebedc42d-b5cb-498f-b203-7d4289d15b30" />
+Arachnae is a 1 m, 4-joint arm with a gripper that weighs just under 1 kg. It mounts on a back plate behind the right shoulder blade and
+reaches around the body. The camera in the gripper feeds an object detector, and the arm's own firmware plans moves
+that avoid the wearer's body.
 
-The below will explain how the arm works, for greater detail contact me via the email (gal1le02620@gmail.com)
+![V2 putting a bottle down on a table, driven from my phone](docs/images/v2_placing_a_bottle.gif)
 
----
+*V2 putting a bottle down, driven from my phone.*
 
-## How It Works: Technical Architecture
+![Arachnae worn, September 2026](docs/images/worn_2026-09-30.jpg)
 
-Project Arachnae leverages accessible hardware and software to create a highly functional, low-cost bionic arm. The system is broken down into three main categories: mechanical design, hardware, and the control system.
+**Short on time? Read these three:** [the base gearbox](docs/BASE_GEARBOX.md), seven redesigns of the joint that still breaks ·
+[lessons learned](docs/LESSONS_LEARNED.md), the bugs that taught me the most · [the build gallery](docs/GALLERY.md), November 2025
+to October 2026.
 
-### 1. Mechanical Design & Manufacturing
+## Status (December 2026)
 
-To keep costs low and ensure the prosthetic is accessible globally, the structural components are fully 3D printable. 
-* **Modeling:** The components are designed using CAD software like Fusion 360 and OpenSCAD. 
-* **Fabrication:** Parts can be printed using standard, widely available filaments. Because the main CAD models (like the compressed STEP file mentioned above) are provided, users can modify the design to fit specific anatomical dimensions or hardware availability.
+| | |
+|---|---|
+| **Works on the real arm** | jogging all four joints to commanded angles; the gripper; picking up and releasing an object; teaching poses; E-STOP and recovery; Wi-Fi control from a phone; over-the-air updates; live object detection from the hand camera |
+| **Works in simulation** | the full autonomous grab (scan → approach → grip → lift → hand off → home), checked by 940 automated tests |
+| **Not done yet** | **the base joint**: its printed gearbox still breaks under the full arm's weight, after seven redesigns ([the whole story](docs/BASE_GEARBOX.md)). Without it the arm can't lift itself, so autonomous grabbing hasn't run on the real arm yet. |
+| **In redesign** | **V3**, an arm built like a spine and bent by cables. What's here is a rough proof of concept made by Claude, which failed its simulated test ([details](cad/v3/README.md)). I'm redesigning it now. |
 
-### 2. Hardware & Actuation
-The physical movement of the arm relies on a hybrid motor setup designed to balance heavy lifting power with fine motor control:
-* **Stepper Motor:** A NEMA 23 stepper motor is utilized for the joints requiring higher torque and structural stability. 
-* **Servos:** Micro-servos actuate the finer movements, driving the tension systems that allow the individual fingers to flex and extend. 3xDS3218 are used to move each arm segments. However, V2 will house a ST3215 for better feedback and controllability and much higher torque ceilings. These servos are assisted through gravity compensation.
+## How it works
 
-### 3. Electronics & Software Control
-The "brain" of Project Arachnae uses a combination of high-level programming and low-level microcontroller execution:
-* **Microcontroller:** An Arduino serves as the hardware interface. It is responsible for sending precise electrical signals to the motor drivers.
-* **Logic & Processing
-g:** Python runs in tandem with the Arduino to handle the heavier logic, process user inputs, and dictate the overall state of the arm.
-* **Safety & Calibration:** To protect both the user and the 3D-printed mechanisms, the control code features a soft-start routine. The software explicitly prevents the servos from jumping violently to a default position upon startup, ensuring smooth, safe initialization. This will be improved in V2 thanks to a feature of the ST3215 that allows the user to read its angle at all times. 
+| | |
+|---|---|
+| **Mechanics** | Shoulder, elbow and wrist driven by ST3215 servos through HTD3M timing belts (6.7:1, 6:1, 2.25:1). The base, which lifts the whole arm, uses a self-locking worm stage into a 10:1 cycloidal reducer. Everything structural is printed in PETG. The gripper has two prongs and one servo, and twist-locks on and off ([why it isn't a hand](docs/GRIPPER.md)). |
+| **Electronics** | One Seeed XIAO ESP32-S3 Sense runs everything: five serial bus servos, the camera, Wi-Fi and the control pages. The servos connect to the board through just two resistors per bus. A 3S LiPo powers it. |
+| **Firmware** | Multi-turn motion on single-turn servos, inverse kinematics with a model of the wearer's body, seven taught poses, a grab state machine, and a safety layer that never trusts a servo write it hasn't read back. |
+| **Vision** | YOLOv8s on a laptop reads the hand camera, estimates the object's 3D position (within about 3 cm, calibrated for one bottle so far), and sends it to the arm. Once all the calibration is complete, the YOLO model will run on the user's phone, which becomes the main processing hub for the AI, so no laptop is needed. The phone's battery life, and whether budget phones can run it, haven't been tested yet. |
+| **Testing** | The exact firmware compiles on a PC against a simulated servo bus, so every bug I find on the arm becomes a test first. |
 
-### 4. BOM
-## Bill of Materials (BOM)
+Read more: [system overview](docs/ARCHITECTURE.md) · [hardware](docs/HARDWARE.md) · [firmware](docs/FIRMWARE.md) ·
+[safety](docs/SAFETY.md) · [testing](docs/TESTING.md) · [vision](docs/VISION.md) · [gripper](docs/GRIPPER.md) ·
+[base gearbox](docs/BASE_GEARBOX.md) · [operating the arm](docs/OPERATING.md)
 
-| Item | Quantity | Description / Purpose | Link |
-| :--- | :---: | :--- | :--- |
-| DS3218 20kg Servo | 3 | High-torque servos for primary high-tension movements (e.g. main grip/wrist) | [Buy](https://www.amazon.ae/Miuzei-Torque-Waterproof-Control-Digital/dp/B0CQX9SYP2/ref=sr_1_5) |
-| MG996R Pro Servo | 3 | Standard-torque metal gear servos for secondary finger articulation | [Buy](https://www.amazon.ae/Deegoo-4-Pack-MG996R-Digital-Helicopter/dp/B07MFK266B/ref=sr_1_2) |
-| NEMA 23 Stepper Motor | 1 | High-torque motor for the main structural load-bearing joint | [Buy](https://www.amazon.ae/STEPPERONLINE-Stepper-Motor-339-79oz-57x57x82mm/dp/B091C37FJ2/ref=sr_1_3) |
-| Arduino Uno (or Clone) | 1 | Main microcontroller for processing logic and sending motor signals | [Buy](https://www.amazon.ae/Arduino-bridges-high-performance-computing-real-time/dp/B0GFN669S4/ref=sr_1_16) |
-| TB6600 Stepper Motor Driver | 1 | Required to safely deliver high current to the NEMA 23 | [Buy](https://www.amazon.ae/Usongshine-Stepper-Driver-Controller-Motor%EF%BC%881/dp/B07HHS14VQ/ref=sr_1_3) |
-| 12V or 24V Power Supply | 1 | High-wattage wall adapter or PSU to power the stepper motor | [Buy](https://www.amazon.ae/Switching-Regulated-Transformer-Converter-Computer/dp/B09X9R9668/ref=sr_1_8) |
-| 5V DC-DC Buck Converter | 3–4 | Steps down 12V/24V to a safe 5V for the servos (do not power servos directly from Arduino) | [Buy](https://www.amazon.ae/1-25-36V-Step-Down-Converter-Voltage-Regulator/dp/B0F24ZHB4S/ref=sr_1_3) |
-| Long Strong Rubber Bands | 1 roll | Used as high-tension tendons for finger actuation | [Buy](https://www.amazon.ae/Kowvowz-Large-Rubber-Bands-Approximately/dp/B0CQ7F6KJS/ref=sr_1_37) |
-| Jumper Wires & Perfboard | 1 set | For routing signals between the Arduino, driver, and servos | Local store (~30 AED) |
-| M3 / M4 Screws & Nuts | 1 kit | Standard metric hardware for assembling the 3D printed chassis | Local store (~25 AED) |
-| 3D Printer Filament (PLA+/PETG) | 3 kg | Main structural material — PLA+ or PETG recommended for durability | [Buy](https://www.amazon.ae/ELEGOO-Filament-Black-Dimensional-1kg/dp/B0F7LBXB2X/ref=sr_1_1_sspa) |
+## The story
+
+- [**TIMELINE.md**](TIMELINE.md): day by day, from the first base design in November 2025 to now.
+- [**Design decisions**](docs/DESIGN_DECISIONS.md): what I chose and why.
+- [**Lessons learned**](docs/LESSONS_LEARNED.md): the failures that taught me the most.
+
+## Repository
+
+| Folder | What |
+|---|---|
+| [`firmware/`](firmware) | the arm's firmware (PlatformIO, C++), the servo ID tool and the simulator |
+| [`vision/`](vision) | the laptop vision pipeline (Python, ONNX Runtime) |
+| [`cad/`](cad) | all CAD for V1 and V2: STEP assemblies, print files and the base gearbox iterations, plus the V3 proof of concept ([index](cad/README.md), [rename log](cad/RENAMES.md)) |
+| [`docs/`](docs) | how everything works, and why ([index](docs/README.md)), with a [build gallery](docs/GALLERY.md) and [videos](docs/videos/README.md) |
+| [`archive/`](archive) | the V1 Arduino code and the first V2 code |
+
+CAD files and models are stored with Git LFS (about 1.1 GB). To clone just the code:
+
+```bash
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/green-hat-001/Project-Arachnae.git
+```
+
+![The full arms in CAD: V1 on the left, V2 on the right](docs/images/full_arms_cad.png)
+
+The full arms are [`V1_full_arm_assembly_v2.step`](cad/v1/assemblies/V1_full_arm_assembly_v2.step) and
+[`Full_arm_v2.stp`](cad/v2/assemblies/Full_arm_v2.stp).
+
+## Quick start
+
+```bash
+cd firmware
+cp Final_Firmware_Main/secrets.h.example Final_Firmware_Main/secrets.h   # Wi-Fi + OTA passwords
+tools/host_sim/run_tests.sh      # 940 checks, no hardware needed
+pio run -e main_fw -t upload     # flash the XIAO ESP32-S3 over USB-C
+```
+
+Then power the arm, join its `ARACHNAE` network and open `http://192.168.4.1/`. Before moving it, read
+[SAFETY.md](docs/SAFETY.md) and [OPERATING.md](docs/OPERATING.md).
+
+## History
+
+**V1** (Nov 2025 to Apr 2026): an Arduino Uno R4 driving a NEMA 23 stepper base, DS3218 servos, and a three-finger hand,
+my attempt at replicating a human hand, pulled by MG996R servos and rubber-band tendons. V2 swapped it for a two-prong gripper ([why](docs/GRIPPER.md)). Its code is in [`archive/v1-arduino/`](archive/v1-arduino) and its CAD
+in [`cad/v1/`](cad/v1).
+
+![V1 on the bench and worn, January 2026](docs/images/v1_bench_and_worn.jpg)
+
+**V2** (February 2026 onward) moved to serial bus servos with position feedback, a single ESP32 with
+a camera, and everything above.
+
+More pictures are in the [build gallery](docs/GALLERY.md), and more clips in [`docs/videos/`](docs/videos/README.md).
+
+![V2 with its parts labelled, CAD render](docs/images/v2_labelled.jpg)
+
+**V3** (in redesign): the whole arm becomes a tensegrity spine, bent by cables from servos on the back. In November 2026
+Claude made a rough proof of concept from my idea, which is in [`cad/v3/`](cad/v3). I'm redesigning it properly, and that
+version will go up when it's complete.
+
+![The V3 proof of concept: a render of the simulation, not a photo](docs/images/v3_simulation.jpg)
+
+## What's next
+
+My friend hasn't tested Arachnae yet, because the base can't hold the arm up reliably. I'm either going to find a fix for the
+base or finish V3, and then my friend can test it.
+
+If that works out, I want Arachnae to do more than the expensive prosthetics that offer little real functionality.
+
+## Licence
+
+[MIT](LICENSE) for my own work: use it, change it, build on it. The YOLOv8 models and the parts based on other companies' CAD keep
+their own terms, listed in [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## Contact
+
+For more detail, email me at gal1le02620@gmail.com.
+
+## AI Disclosure
+
+I've used Claude, an AI assistant, on this project since September 2026. I used AI for the below:
+
+- **Firmware:** final bug fixes and final simulator tests. Overall commenting and file organisation.
+- **Vision:** general, initial research.
+- **FEA and V3:** FEA analysis and rough first drafts for V3.
+- **Notes:** writing up the docs and timeline from my logs.
+
+**V3 so far is Claude's rough proof of concept.** The idea is mine; Claude made the models and simulations in
+[`cad/v3/`](cad/v3). I'm redesigning V3 myself, and my version will be uploaded when it's complete.
