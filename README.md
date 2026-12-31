@@ -4,13 +4,21 @@
 
 Project Arachnae started because I wanted Doctor Octopus's arms. Then it became something for a friend of mine who
 doesn't have an arm, and from there a goal: make an assistive arm that people on a tight budget, or in developing countries, could actually build, adapt and
-repair, and that does more than the expensive prosthetics that offer little real functionality.
+repair. V2 cost me about AED 1,200 (about USD 330) to develop, filament included.
 
 Arachnae is a 1 m, 4-joint arm with a gripper that weighs just under 1 kg. It mounts on a back plate behind the right shoulder blade and
 reaches around the body. The camera in the gripper feeds an object detector, and the arm's own firmware plans moves
 that avoid the wearer's body.
 
+![V2 putting a bottle down on a table, driven from my phone](docs/images/v2_placing_a_bottle.gif)
+
+*V2 putting a bottle down, driven from my phone.*
+
 ![Arachnae worn, September 2026](docs/images/worn_2026-09-30.jpg)
+
+**Short on time? Read these three:** [the base gearbox](docs/BASE_GEARBOX.md), seven redesigns of the joint that still breaks ·
+[lessons learned](docs/LESSONS_LEARNED.md), the bugs that taught me the most · [the build gallery](docs/GALLERY.md), November 2025
+to October 2026.
 
 ## Status (December 2026)
 
@@ -28,7 +36,7 @@ that avoid the wearer's body.
 | **Mechanics** | Shoulder, elbow and wrist driven by ST3215 servos through HTD3M timing belts (6.7:1, 6:1, 2.25:1). The base, which lifts the whole arm, uses a self-locking worm stage into a 10:1 cycloidal reducer. Everything structural is printed in PETG. The gripper has two prongs and one servo, and twist-locks on and off ([why it isn't a hand](docs/GRIPPER.md)). |
 | **Electronics** | One Seeed XIAO ESP32-S3 Sense runs everything: five serial bus servos, the camera, Wi-Fi and the control pages. The servos connect to the board through just two resistors per bus. A 3S LiPo powers it. |
 | **Firmware** | Multi-turn motion on single-turn servos, inverse kinematics with a model of the wearer's body, seven taught poses, a grab state machine, and a safety layer that never trusts a servo write it hasn't read back. |
-| **Vision** | YOLOv8s on a laptop reads the hand camera, estimates the object's 3D position (calibrated to within about 3 cm), and sends it to the arm. Once all the calibration is complete, the YOLO model will run on the user's phone, which becomes the main processing hub for the AI, so no laptop is needed. The phone's battery life, and whether budget phones can run it, haven't been tested yet. |
+| **Vision** | YOLOv8s on a laptop reads the hand camera, estimates the object's 3D position (within about 3 cm, calibrated for one bottle so far), and sends it to the arm. Once all the calibration is complete, the YOLO model will run on the user's phone, which becomes the main processing hub for the AI, so no laptop is needed. The phone's battery life, and whether budget phones can run it, haven't been tested yet. |
 | **Testing** | The exact firmware compiles on a PC against a simulated servo bus, so every bug I find on the arm becomes a test first. |
 
 Read more: [system overview](docs/ARCHITECTURE.md) · [hardware](docs/HARDWARE.md) · [firmware](docs/FIRMWARE.md) ·
@@ -85,8 +93,6 @@ in [`cad/v1/`](cad/v1).
 **V2** (February 2026 onward) moved to serial bus servos with position feedback, a single ESP32 with
 a camera, and everything above.
 
-![V2 putting a bottle down on a table, driven from my phone](docs/images/v2_placing_a_bottle.gif)
-
 More pictures are in the [build gallery](docs/GALLERY.md), and more clips in [`docs/videos/`](docs/videos/README.md).
 
 ![V2 with its parts labelled, CAD render](docs/images/v2_labelled.jpg)
@@ -96,6 +102,17 @@ Claude made a rough proof of concept from my idea, which is in [`cad/v3/`](cad/v
 version will go up when it's complete.
 
 ![The V3 proof of concept: a render of the simulation, not a photo](docs/images/v3_simulation.jpg)
+
+## What's next
+
+I'm either going to find a fix for the base or finish V3. Then my friend can test it.
+
+If that works out, I want Arachnae to do more than the expensive prosthetics that offer little real functionality.
+
+## Licence
+
+[MIT](LICENSE) for my own work: use it, change it, build on it. The YOLOv8 models and the parts based on other companies' CAD keep
+their own terms, listed in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ## Contact
 

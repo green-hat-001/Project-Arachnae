@@ -133,7 +133,7 @@ paths, which the arm can't do yet.
 
 ### 18. A fallback demo decided in advance
 
-**Decision.** Before the deadline weekend I decided: if the base wasn't solid by Sunday midday, lock it and demo with the
+**Decision.** The weekend before the competition I decided: if the base wasn't solid by Sunday midday, lock it and demo with the
 other four joints using a scripted sequence of taught poses.
 **Why.** Deciding under pressure is when bad calls get made.
 **Outcome.** The base wasn't ready, so I used the fallback, which is why the demo sequence feature exists.
