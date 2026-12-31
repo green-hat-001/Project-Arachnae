@@ -56,8 +56,8 @@ arm, and it is where most of my time went. The full story is in [`docs/BASE_GEAR
 | `servo_holder_v2/` | built | a stiff servo holder that clamps flat to the case, lightened 14 % with topology optimisation |
 | `cycloid_gearbox/` | built | the two cycloidal discs, and the one-piece double cam that replaced two separately pinned cams |
 
-The gearbox and the parts I printed are mine, drawn in Fusion, and I'll add those files. Claude did the FEA, and the FreeCAD
-files in these folders are its versions.
+The gearbox and the parts I printed are mine, drawn in Fusion. My files for the replacement parts go in
+[`fusion/`](v2/base_drive/fusion). Claude did the FEA, and the FreeCAD files in the four folders above are its versions.
 
 Each folder has its own README with the geometry, checks and printing notes.
 

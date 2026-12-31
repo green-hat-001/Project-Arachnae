@@ -105,7 +105,8 @@ version will go up when it's complete.
 
 ## What's next
 
-I'm either going to find a fix for the base or finish V3. Then my friend can test it.
+My friend hasn't tested Arachnae yet, because the base can't hold the arm up reliably. I'm either going to find a fix for the
+base or finish V3, and then my friend can test it.
 
 If that works out, I want Arachnae to do more than the expensive prosthetics that offer little real functionality.
 
