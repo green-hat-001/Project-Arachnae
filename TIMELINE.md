@@ -10,6 +10,8 @@ the dates the work was done; this file is.
 "I" covers work I did with Claude, an AI assistant, from September 2026 on. Who did what is in
 [How I used AI](README.md#how-i-used-ai).
 
+Pictures from the build are in the [gallery](docs/GALLERY.md).
+
 - [V1: November 2025 to April 2026](#v1-november-2025-to-april-2026)
 - [V2 design: May to August 2026](#v2-design-may-to-august-2026)
 - [September 2026: bring-up](#september-2026-bring-up)
@@ -22,7 +24,7 @@ the dates the work was done; this file is.
 ## V1: November 2025 to April 2026
 
 V1 was an Arduino Uno R4 WiFi arm: a NEMA 23 stepper (TB6600 driver) on the base, DS3218 servos on the arm segments
-and MG996R servos pulling rubber-band tendons in a five-finger hand, through a PCA9685 servo board.
+and MG996R servos pulling rubber-band tendons in a three-finger hand, through a PCA9685 servo board.
 
 ### November 2025
 - **Nov 8:** first base design: a segment with 20T/60T spur gears (`cad/v1/iteration_1/Base_segment_1_spur_gear_v5.step`).
@@ -38,6 +40,8 @@ and MG996R servos pulling rubber-band tendons in a five-finger hand, through a P
 - **Dec 30–31:** the tendon-driven hand: finger, finger mount v2.5, hand mount v2, pulley assembly, tensioner,
   bearing cage, locking pin, fingertip sleeve. Forearm bottom and covers.
 
+![The base and the first arm section, December 22](docs/images/build/2025-12-22_v1_base_and_shoulder.jpg)
+
 ### January 2026
 - **Jan 1:** forearm top.
 - **Jan 6–15: hand v2.** A new hand base, finger mount, inner race, pulley assembly, tensioner, locking pins, top locks
@@ -49,8 +53,12 @@ and MG996R servos pulling rubber-band tendons in a five-finger hand, through a P
 - **Jan 25:** the electronics bay: Arduino cluster, converter cluster, PSU bracket, stepper driver box, mounting plates.
 - **Jan 30:** elbow timing belt.
 
+![The electronics wired up, January 27](docs/images/build/2026-01-27_v1_electronics.jpg)
+
 ### February to April 2026
+- **Feb 1:** first camera test: picking out a colour in the camera picture on my laptop.
 - **Feb 1–6:** 15T, 20T and 30T pulleys, top cover and lock, a servo housing bracket.
+- **Feb 7:** the whole arm together, with its hand.
 - **Feb 24:** created the GitHub repo and exported the full V1 assembly (`cad/v1/assemblies/V1_full_arm_assembly_v1.step`).
 - **Mar 2:** pulley generator experiments (`cad/v1/pulley_experiments/`).
 - **Mar 10:** added the bill of materials to the repo.
@@ -58,8 +66,10 @@ and MG996R servos pulling rubber-band tendons in a five-finger hand, through a P
 - **Apr 7:** uploaded the V1 CAD through Git LFS (the assembly was named "Base V3"; it is the whole arm).
   The README already said V2 would move to ST3215 servos "for better feedback and controllability and much higher
   torque ceilings".
-- **Apr 28:** first computer-vision test: object detection running on my laptop. A screenshot of it went into the
+- **Apr 28:** object detection running on my laptop. A screenshot of it went into the
   pitch deck later.
+
+![The whole of V1, February 7](docs/images/build/2026-02-07_v1_whole_arm.jpg)
 
 ---
 
@@ -70,6 +80,7 @@ forearm, a cycloidal reducer on the base, and an ESP32 with a camera in the hand
 
 ### May 2026
 - **May 2:** looked at a flexible-finger gripper design for reference.
+- **May 6:** the cycloidal disc and its pins, drawn in Fusion.
 - **May 7:** first full V2 assembly (`cad/v2/assemblies/Full_arm_v1.step`).
 - **May 14–15:** the base cycloidal gearbox (`Base_cycloidal_gearbox_v1.step`) and its print file.
 - **May 16–17:** the shoulder (`Shoulder_v1.step`) with HTD3M 16T/40T pulleys, and the elbow (`Elbow_v1.step`).

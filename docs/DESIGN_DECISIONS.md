@@ -19,7 +19,7 @@ something I could actually build and test.
 ### 2. V1 → V2: serial bus servos instead of hobby servos and a stepper
 
 **Context.** V1 used an Arduino Uno R4, a NEMA 23 stepper for the base, DS3218 servos for the arm and MG996R servos
-pulling tendons in a five-finger hand.
+pulling tendons in a three-finger hand.
 **Decision.** Rebuild around ST3215 serial bus servos.
 **Why.** Hobby PWM servos can't report where they are. The ST3215 reports position, load, voltage and temperature at
 any time and has a much higher torque ceiling, so the arm can know its own pose at power-up and protect itself.

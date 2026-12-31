@@ -69,7 +69,7 @@ and when to stop.
 | [`firmware/`](firmware) | the arm's firmware (PlatformIO, C++), the servo ID tool and the simulator |
 | [`vision/`](vision) | the laptop vision pipeline (Python, ONNX Runtime) |
 | [`cad/`](cad) | all CAD for V1 and V2: STEP assemblies, print files and the base gearbox iterations, plus the V3 proof of concept ([index](cad/README.md), [rename log](cad/RENAMES.md)) |
-| [`docs/`](docs) | how everything works, and why ([index](docs/README.md)), with [videos](docs/videos/README.md) and pictures |
+| [`docs/`](docs) | how everything works, and why ([index](docs/README.md)), with a [build gallery](docs/GALLERY.md) and [videos](docs/videos/README.md) |
 | [`archive/`](archive) | the V1 Arduino code and the first V2 code |
 
 CAD files and models are stored with Git LFS (about 1.1 GB). To clone just the code:
@@ -78,7 +78,10 @@ CAD files and models are stored with Git LFS (about 1.1 GB). To clone just the c
 GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/green-hat-001/Project-Arachnae.git
 ```
 
-The full V1 model can also be viewed in a browser on [Autodesk](https://a360.co/4daP7HM).
+![The full arms in CAD: V1 on the left, V2 on the right](docs/images/full_arms_cad.png)
+
+The full arms are [`V1_full_arm_assembly_v2.step`](cad/v1/assemblies/V1_full_arm_assembly_v2.step) and
+[`Full_arm_v2.stp`](cad/v2/assemblies/Full_arm_v2.stp).
 
 ## Quick start
 
@@ -94,7 +97,7 @@ Then power the arm, join its `ARACHNAE` network and open `http://192.168.4.1/`. 
 
 ## History
 
-**V1** (Nov 2025 to Apr 2026): an Arduino Uno R4 driving a NEMA 23 stepper base, DS3218 servos, and a five-finger hand
+**V1** (Nov 2025 to Apr 2026): an Arduino Uno R4 driving a NEMA 23 stepper base, DS3218 servos, and a three-finger hand
 pulled by MG996R servos and rubber-band tendons. Its code is in [`archive/v1-arduino/`](archive/v1-arduino) and its CAD
 in [`cad/v1/`](cad/v1).
 
@@ -105,7 +108,7 @@ a camera, and everything above.
 
 ![V2 putting a bottle down on a table, driven from my phone](docs/images/v2_placing_a_bottle.gif)
 
-More clips are in [`docs/videos/`](docs/videos/README.md).
+More pictures are in the [build gallery](docs/GALLERY.md), and more clips in [`docs/videos/`](docs/videos/README.md).
 
 ![V2 with its parts labelled, CAD render](docs/images/v2_labelled.jpg)
 
