@@ -4,8 +4,7 @@ Made for the film's repairability shot (rendered in Blender). **Designed, not
 printed or fitted.** The real gripper is already **twist-locked** and twists off and on by hand. This folder's own receiver/spigot geometry is a CAD redesign of that
 mount, and the **pencil module is the part that doesn't exist yet**.
 
-`freecadcmd pencil_gen.py` regenerates everything (STEP + STL, mm, +Z = toward the tool, origin on
-the interface plane; in `Full_arm_v2.stp` that is axis x −26.5, y 55.5, plane z 1022).
+STEP + STL, mm, +Z = toward the tool, origin on the interface plane (in `Full_arm_v2.stp` that is axis x −26.5, y 55.5, plane z 1022).
 
 | Part | What | Print |
 |---|---|---|

@@ -8,7 +8,6 @@ one-piece double cam.
 | `Double_cam.step` / `Double_cam_print.stl` | **NEW**: cam 1 + cam 2 in one piece, 180° apart | cam 1 down, supports from the build plate |
 | `Cycloid_1.step` / `Cycloid_1_print.stl` | cycloid 1 (lower, on cam 1), unchanged from `Base_cycloidal_gearbox_v2.step` | flat |
 | `Cycloid_2.step` / `Cycloid_2_print.stl` | cycloid 2 (upper, on cam 2), unchanged from `Base_cycloidal_gearbox_v2.step` | flat |
-| `make_double_cam.py`, `export_cycloids.py` | FreeCAD scripts that make the files above | |
 | `renders/` | exploded view and an assembled section | |
 
 The STEP files are in the `Base_cycloidal_gearbox_v2.step` assembly frame (cycloid axis at (0, 50)); the STLs sit flat on z = 0.
@@ -25,7 +24,6 @@ Files:
 - `Double_cam.step`: in the `Base_cycloidal_gearbox_v2.step` assembly frame (cycloid axis at (0, 50); cam 1 at z 20–25, cam 2 at
   z 26.2–31.2).
 - `Double_cam_print.stl`: cam 1 face on the bed.
-- `make_double_cam.py`: FreeCAD script that builds both.
 
 ## Why
 

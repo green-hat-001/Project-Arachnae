@@ -79,10 +79,7 @@ drivetrain parts. About 15 g.
 
 ## FEA: how much it flexes (2026-10-04)
 
-`bracket_fea.py` (voxel hex8, linear static, printed PETG E 2000 / 1700 MPa across layers) compares the
-old V with this X. `bracket_fea_slice.py` makes its input. Run it with
-`mkdir -p /tmp/bracket_fea && freecadcmd -c "exec(open('bracket_fea_slice.py').read())"`, then
-`uv run --with scikit-fem --with pyamg --with scipy --with numpy --with shapely python bracket_fea.py /tmp/bracket_fea/slices.json ../throated_gen`.
+A linear static FEA (printed PETG, E 2000 / 1700 MPa across layers) compares the old V with this X.
 
 **Loads, case B** (arm straight out, cycloid 10:1, Ft2 = 190 N), applied on the bearing pocket wall:
 - radial 0.44 × (Ft2 along the worm axis + 89 N separating). 0.44 is this bearing's share: case

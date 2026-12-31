@@ -214,16 +214,6 @@ not a base, so it is now `cad/v1/assemblies/V1_full_arm_assembly_v2.*`.
 | `CAD/base_worm_2start/Face_gear_20T_2start_print.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/Face_gear_20T_2start_print.stl` | 2026-10-04 |  |
 | `CAD/base_worm_2start/Face_gear_20T_2start_v2.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/Face_gear_20T_2start_v2.stl` | 2026-10-05 |  |
 | `CAD/base_worm_2start/Face_gear_20T_2start_v2_print.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/Face_gear_20T_2start_v2_print.stl` | 2026-10-05 |  |
-| `CAD/base_worm_2start/throated_gen/fc_export.py` | `cad/v2/base_drive/2_worm_2start_and_face_gear/throated_gen/fc_export.py` | 2026-10-03 |  |
-| `CAD/base_worm_2start/throated_gen/common2d.py` | `cad/v2/base_drive/2_worm_2start_and_face_gear/throated_gen/common2d.py` | 2026-10-03 |  |
-| `CAD/base_worm_2start/throated_gen/hob2d.py` | `cad/v2/base_drive/2_worm_2start_and_face_gear/throated_gen/hob2d.py` | 2026-10-03 |  |
-| `CAD/base_worm_2start/throated_gen/verify2d.py` | `cad/v2/base_drive/2_worm_2start_and_face_gear/throated_gen/verify2d.py` | 2026-10-03 |  |
-| `CAD/base_worm_2start/throated_gen/stl2d.py` | `cad/v2/base_drive/2_worm_2start_and_face_gear/throated_gen/stl2d.py` | 2026-10-03 |  |
-| `CAD/base_worm_2start/throated_gen/patches.py` | `cad/v2/base_drive/2_worm_2start_and_face_gear/throated_gen/patches.py` | 2026-10-03 |  |
-| `CAD/base_worm_2start/throated_gen/mesh_worm.py` | `cad/v2/base_drive/2_worm_2start_and_face_gear/throated_gen/mesh_worm.py` | 2026-10-03 |  |
-| `CAD/base_worm_2start/throated_gen/fea_common.py` | `cad/v2/base_drive/2_worm_2start_and_face_gear/throated_gen/fea_common.py` | 2026-10-03 |  |
-| `CAD/base_worm_2start/throated_gen/worm_fea.py` | `cad/v2/base_drive/2_worm_2start_and_face_gear/throated_gen/worm_fea.py` | 2026-10-03 |  |
-| `CAD/base_worm_2start/throated_gen/gear_fea.py` | `cad/v2/base_drive/2_worm_2start_and_face_gear/throated_gen/gear_fea.py` | 2026-10-03 |  |
 | `CAD/base_worm_2start/thrust_washers/Thrust_washer_0.5mm.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/thrust_washers/Thrust_washer_0.5mm.stl` | 2026-10-03 |  |
 | `CAD/base_worm_2start/thrust_washers/Thrust_washer_1.0mm.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/thrust_washers/Thrust_washer_1.0mm.stl` | 2026-10-03 |  |
 | `CAD/base_worm_2start/thrust_washers/Thrust_washer_1.6mm.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/thrust_washers/Thrust_washer_1.6mm.stl` | 2026-10-03 |  |
@@ -234,31 +224,17 @@ not a base, so it is now `cad/v1/assemblies/V1_full_arm_assembly_v2.*`.
 | `CAD/base_worm_2start/gear_bracket_4arm/Gear_support_bracket_4arm.step` | `cad/v2/base_drive/2_worm_2start_and_face_gear/gear_bracket_4arm/Gear_support_bracket_4arm.step` | 2026-10-04 |  |
 | `CAD/base_worm_2start/gear_bracket_4arm/Gear_support_bracket_4arm_print.stl` | `cad/v2/base_drive/2_worm_2start_and_face_gear/gear_bracket_4arm/Gear_support_bracket_4arm_print.stl` | 2026-10-04 |  |
 | `CAD/base_worm_2start/gear_bracket_4arm/top_view.png` | `cad/v2/base_drive/2_worm_2start_and_face_gear/gear_bracket_4arm/top_view.png` | 2026-10-04 |  |
-| `CAD/base_worm_2start/gear_bracket_4arm/bracket_fea.py` | `cad/v2/base_drive/2_worm_2start_and_face_gear/gear_bracket_4arm/bracket_fea.py` | 2026-10-04 |  |
-| `CAD/base_worm_2start/gear_bracket_4arm/bracket_fea_slice.py` | `cad/v2/base_drive/2_worm_2start_and_face_gear/gear_bracket_4arm/bracket_fea_slice.py` | 2026-10-04 |  |
 | `CAD/base_worm_2start/gear_bracket_4arm/README.md` | `cad/v2/base_drive/2_worm_2start_and_face_gear/gear_bracket_4arm/README.md` | 2026-10-04 |  |
-| `CAD/base_worm_2start/face_gen/fc_export_face.py` | `cad/v2/base_drive/2_worm_2start_and_face_gear/face_gen/fc_export_face.py` | 2026-10-04 |  |
-| `CAD/base_worm_2start/face_gen/common_face.py` | `cad/v2/base_drive/2_worm_2start_and_face_gear/face_gen/common_face.py` | 2026-10-04 |  |
-| `CAD/base_worm_2start/face_gen/plot_face.py` | `cad/v2/base_drive/2_worm_2start_and_face_gear/face_gen/plot_face.py` | 2026-10-04 |  |
-| `CAD/base_worm_2start/face_gen/verify_face.py` | `cad/v2/base_drive/2_worm_2start_and_face_gear/face_gen/verify_face.py` | 2026-10-04 |  |
-| `CAD/base_worm_2start/face_gen/fea_face.py` | `cad/v2/base_drive/2_worm_2start_and_face_gear/face_gen/fea_face.py` | 2026-10-04 |  |
-| `CAD/base_worm_2start/face_gen/hob_face.py` | `cad/v2/base_drive/2_worm_2start_and_face_gear/face_gen/hob_face.py` | 2026-10-05 |  |
-| `CAD/base_worm_2start/face_gen/stl_face.py` | `cad/v2/base_drive/2_worm_2start_and_face_gear/face_gen/stl_face.py` | 2026-10-04 |  |
-| `CAD/base_worm_2start/face_gen/params.py` | `cad/v2/base_drive/2_worm_2start_and_face_gear/face_gen/params.py` | 2026-10-05 |  |
 | `CAD/base_worm_2start/face_gen/slices_20T.png` | `cad/v2/base_drive/2_worm_2start_and_face_gear/face_gen/slices_20T.png` | 2026-10-04 |  |
-| `CAD/base_worm_2start/face_gen/README.md` | `cad/v2/base_drive/2_worm_2start_and_face_gear/face_gen/README.md` | 2026-10-05 |  |
-| `CAD/base_cycloid_gearbox/make_double_cam.py` | `cad/v2/base_drive/cycloid_gearbox/make_double_cam.py` | 2026-10-04 |  |
 | `CAD/base_cycloid_gearbox/Double_cam.step` | `cad/v2/base_drive/cycloid_gearbox/Double_cam.step` | 2026-10-04 |  |
 | `CAD/base_cycloid_gearbox/Double_cam_print.stl` | `cad/v2/base_drive/cycloid_gearbox/Double_cam_print.stl` | 2026-10-04 |  |
 | `CAD/base_cycloid_gearbox/README.md` | `cad/v2/base_drive/cycloid_gearbox/README.md` | 2026-10-04 |  |
-| `CAD/base_cycloid_gearbox/export_cycloids.py` | `cad/v2/base_drive/cycloid_gearbox/export_cycloids.py` | 2026-10-04 |  |
 | `CAD/base_cycloid_gearbox/Cycloid_1.step` | `cad/v2/base_drive/cycloid_gearbox/Cycloid_1.step` | 2026-10-04 |  |
 | `CAD/base_cycloid_gearbox/Cycloid_1_print.stl` | `cad/v2/base_drive/cycloid_gearbox/Cycloid_1_print.stl` | 2026-10-04 |  |
 | `CAD/base_cycloid_gearbox/Cycloid_2.step` | `cad/v2/base_drive/cycloid_gearbox/Cycloid_2.step` | 2026-10-04 |  |
 | `CAD/base_cycloid_gearbox/Cycloid_2_print.stl` | `cad/v2/base_drive/cycloid_gearbox/Cycloid_2_print.stl` | 2026-10-04 |  |
 | `CAD/base_cycloid_gearbox/renders/cycloid_exploded.png` | `cad/v2/base_drive/cycloid_gearbox/renders/cycloid_exploded.png` | 2026-10-04 |  |
 | `CAD/base_cycloid_gearbox/renders/cycloid_section.png` | `cad/v2/base_drive/cycloid_gearbox/renders/cycloid_section.png` | 2026-10-04 |  |
-| `CAD/pencil_module/pencil_gen.py` | `cad/v2/tool_modules/pencil_module/pencil_gen.py` | 2026-10-06 |  |
 | `CAD/pencil_module/tool_receiver.step` | `cad/v2/tool_modules/pencil_module/tool_receiver.step` | 2026-10-06 |  |
 | `CAD/pencil_module/tool_receiver.stl` | `cad/v2/tool_modules/pencil_module/tool_receiver.stl` | 2026-10-06 |  |
 | `CAD/pencil_module/pencil_module.step` | `cad/v2/tool_modules/pencil_module/pencil_module.step` | 2026-10-06 |  |
@@ -271,7 +247,11 @@ not a base, so it is now `cad/v1/assemblies/V1_full_arm_assembly_v2.*`.
 | `CAD/pencil_module/pencil_wood.stl` | `cad/v2/tool_modules/pencil_module/pencil_wood.stl` | 2026-10-06 |  |
 | `CAD/pencil_module/pencil_graphite.stl` | `cad/v2/tool_modules/pencil_module/pencil_graphite.stl` | 2026-10-06 |  |
 | `CAD/pencil_module/README.md` | `cad/v2/tool_modules/pencil_module/README.md` | 2026-10-06 |  |
-| `CAD/pencil_module/__pycache__/pencil_gen.cpython-314.pyc` | `cad/v2/tool_modules/pencil_module/pencil_gen.cpython-314.pyc` | 2026-10-06 |  |
+| `Base V3 Drawing v1.pdf` | `cad/v1/drawings/V1_base_v3_drawing.pdf` | 2026-01-23 | the third V1 base; not the V3 arm |
+| `Project arachnae/Shoulder Casing Cover V2.step` | `cad/v2/printed_parts/shoulder/Shoulder_casing_cover_v2.step` | 2026-08-29 |  |
+| `Project arachnae/Base/Helical V2.step` | `cad/v2/printed_parts/base/Base_helical_gear_v2.step` | 2026-09-03 |  |
+| `Project arachnae/Base/Base case V2.step` | `cad/v2/printed_parts/base/Base_case_v2.step` | 2026-09-10 |  |
+| `Project arachnae/Base/Servo holder V2.step` | `cad/v2/printed_parts/base/Base_servo_holder_original.step` | 2026-09-24 | renamed: this is the holder that rocked, not `base_drive/servo_holder_v2/`, which replaced it |
 
 ## Not in the repo
 
@@ -280,4 +260,5 @@ not a base, so it is now `cad/v1/assemblies/V1_full_arm_assembly_v2.*`.
 | `Misc/Cydlpidal base.3mf` (2026-08-01, 227 MB) | v2 of the base gearbox print file. It is a mesh export far too large for what it adds; the STEP of the same gearbox is in `cad/v2/assemblies/`. |
 | Seeed XIAO ESP32-S3 Sense model | third-party CAD (Seeed Studio); get it from Seeed |
 | RobotDigg flexible gripper (RC2SR / RC3SR) | third-party CAD I only used for reference |
+| Generator and FEA scripts, solver output | working files, not needed to print or open anything |
 | `Project arachnae CAD.zip` | an earlier rename had emptied it to 2 bytes; the full models are in this folder |

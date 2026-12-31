@@ -82,6 +82,9 @@ the CAD (5628.5 vs 5630.1 mm³). Not verified: that the horn screw head sits flu
 (depends on the head height plus how far the horn hub stands proud), and that the flipped
 orientation cures the + skip on the real arm.
 
+> **Correction.** The load cases below assumed a 2 kg arm (7.7 N·m at the base). I later weighed it at just under 1 kg, so
+> the holding loads are nearer half of what is written here (about 3.5 N·m, an estimate).
+
 ## Throated worm wheel (2026-10-03): `Gear_10T_2start_throated.stl`
 
 Drop-in replacement for `Gear_10T_2start_stub` that wraps around the worm, so the worm's thread
@@ -102,8 +105,6 @@ scaled radially by (7.19+0.35)/7.19 about its axis, which gives 0.35 mm tip/root
 the backlash. The blank wraps the worm ±3.8 mm about its axis (throat clearance radius 5.74 mm),
 with 45° tapers beyond. Outside ±~5.6 mm from the worm axis the worm never reaches the old tip
 radius, so the gear is a plain Ø11.82 ring there (no teeth needed).
-
-Generator and FEA scripts: `throated_gen/` (FreeCAD `fc_export.py` → `hob2d.py` → `verify2d.py` → `stl2d.py`; FEA `patches.py`, `mesh_worm.py`, `worm_fea.py`, `gear_fea.py`; intermediate files go to `$THROAT_SCRATCH`, default `/tmp/throated_gen/`). Run them one at a time: they are memory-heavy.
 
 **Verified (2D-slice simulation against the real, unscaled worm v2):**
 
@@ -277,7 +278,6 @@ needed.**
 Files:
 - `Face_gear_20T_2start.stl`: in the `Input Worm` component frame, the same frame as the throated gear STL.
 - `Face_gear_20T_2start_print.stl`: same part with the flat underside on z = 0, ready to print.
-- Generator, checks and FEA: `face_gen/` (see its README).
 
 **Why.** Every worm-wheel version failed by the mesh opening sideways, or by the wheel sliding along its axis.
 With the contact under the worm, the separating force acts along the gear axis instead. It pushes the gear down
@@ -314,7 +314,7 @@ separating force pushes the gear down, so **any gap under it is taken up under l
   deep, Ø4.9 × 4.3 pin hole from the bottom (0.7 mm floor between them), bottom face z −4.5. So the bracket,
   thrust washers and pin stack are unchanged. The underside sits 0.8 mm above the bracket top (as the old hub did).
 
-**Verified** (2D slices every 0.05 mm against the real, unscaled worm; scripts in `face_gen/`):
+**Verified** (2D slices every 0.05 mm against the real, unscaled worm):
 
 | Check | Result |
 |---|---|
@@ -325,7 +325,7 @@ separating force pushes the gear down, so **any gap under it is taken up under l
 | Case (`Base_cycloidal_gearbox_v2.step`), holder v2, 4-arm bracket | min gap 0.80 mm (far-boss block); bracket 0.8 mm below; holder not near |
 | STL | one watertight, consistently wound manifold solid (manifold3d union of the slices), 2297 mm³ |
 
-**FEA** (`face_gen/fea_face.py`): a ±38° sector of the gear, voxels 0.15 mm, PETG printed flat (layer normal =
+**FEA**: a ±38° sector of the gear, voxels 0.15 mm, PETG printed flat (layer normal =
 gear axis), worst phase. Load is 100 N tangential + 47 N axial, on the 0.1 mm-penetration patch (3 teeth;
 measured tooth deflection ≈ 0.08 mm per 100 N, so 0.1 mm is the realistic sharing). Per 100 N, 99.9th
 percentile, > 0.45 mm from contact:
@@ -405,10 +405,10 @@ and the bracket sits flat 0.8 mm below.
 
 The case clearance was re-measured every 0.1 mm (`CASE_RMIN_FINE`). Interpolating the coarse table overstated
 the room, and under the teeth the block's underside is shallow, so v2 offsets the case profile by a true 0.5 mm
-in the r–z plane instead of subtracting a radial clearance. The generator rebuilds v1 with `FACE_V1=1`.
+in the r–z plane instead of subtracting a radial clearance.
 
 **The teeth and every seat are unchanged.** Same worm, hobbing, Z_TOP, clearance, D-bore, pin hole, top/bottom
-faces and fitting procedure. `verify_face.py` gives results identical to v1 (no interference, min gap 0.108 mm,
+faces and fitting procedure. The checks give results identical to v1 (no interference, min gap 0.108 mm,
 backlash 1.27–1.36°, same ±0.3 mm axial / centre-distance results, contact band r 9.8–12.2, same tooth
 thickness). The outer tooth ends past r ≈ 12.6 are trimmed by up to 0.15 mm by the new case offset, which is
 outside the contact band.

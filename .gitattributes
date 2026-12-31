@@ -7,3 +7,5 @@
 *.f3z   filter=lfs diff=lfs merge=lfs -text
 *.f3d   filter=lfs diff=lfs merge=lfs -text
 *.onnx  filter=lfs diff=lfs merge=lfs -text
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.glb   filter=lfs diff=lfs merge=lfs -text

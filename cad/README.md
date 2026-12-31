@@ -1,6 +1,6 @@
 # CAD
 
-All the CAD for both generations of the arm. Everything here is in Git LFS. To get just the code, clone with
+All the CAD for V1 and V2, plus the V3 proof of concept. Everything here is in Git LFS. To get just the code, clone with
 `GIT_LFS_SKIP_SMUDGE=1`, then `git lfs pull --include="cad/v2/assemblies/*"` (or any other path) for the parts you want.
 
 Every file that was renamed, and why, is listed in [`RENAMES.md`](RENAMES.md).
@@ -12,11 +12,17 @@ Every file that was renamed, and why, is listed in [`RENAMES.md`](RENAMES.md).
 | `.stl` | any slicer | `*_print.stl` files are already oriented for printing |
 | `.f3z` | Fusion 360 only | the native V1 archive |
 
+## `v3/`: proof of concept (Nov 2026)
+
+A rough proof of concept made by Claude, never printed. I'm redesigning V3 myself and will add my version when it's
+complete. See [`v3/README.md`](v3/README.md).
+
 ## `v1/`: Arduino + NEMA 23 + hobby servos (Nov 2025 to Apr 2026)
 
 | Folder | What |
 |---|---|
 | `assemblies/` | the whole V1 arm: `V1_full_arm_assembly_v1.step` (Feb 2026 export), `_v2.step` + `_v2.f3z` (Apr 2026) |
+| `drawings/` | a dimensioned drawing of the third base (Jan 2026) |
 | `iteration_1/` | the first base: a 20T/60T spur-gear segment, then a NEMA 23 pulley turntable |
 | `iteration_2/` | base casing, turntable, stepper case, shoulder gears, tendon lock (Dec 2025) |
 | `iteration_2.5/` | a rebuilt base casing, bicep/shoulder parts, the tendon-driven hand and its second version, forearm with timing belts (Dec 2025 to Jan 2026) |
@@ -32,7 +38,7 @@ the iteration folder is its version.
 | Folder | What |
 |---|---|
 | `assemblies/` | `Full_arm_v1/v2`, `Shoulder_v1/v2/v3`, `Elbow_v1/v2`, `Base_cycloidal_gearbox_v1/v2`, `Gripper_and_forearm_v2`, `Hand_module_ESP32CAM` (the first hand, built around an ESP32-CAM before I moved the camera onto the XIAO) |
-| `printed_parts/` | the printable parts by segment: `base/`, `upper_arm/`, `elbow/`, `forearm/`, `gripper/`, `battery/`, `misc/` |
+| `printed_parts/` | the printable parts by segment: `base/`, `shoulder/`, `upper_arm/`, `elbow/`, `forearm/`, `gripper/`, `battery/`, `misc/` |
 | `pulleys/` | HTD3M timing pulleys and belts. The elbow pulley went from 40T to 38T and the forearm driver from 36T to 34T in July/August |
 | `base_drive/` | **the base gearbox story**, in the order I tried things (below) |
 | `tool_modules/pencil_module/` | a twist-on pencil tool for the gripper's quarter-turn mount. Designed, not printed yet |
@@ -45,7 +51,7 @@ arm, and it is where most of my time went. The full story is in [`docs/BASE_GEAR
 | Folder | Status | What |
 |---|---|---|
 | `1_worm_4start/` | replaced | 4-start module-0.5 worm and 20T helical gear (5:1), and the first V-shaped gear-tip bracket. The teeth were too thin to print. |
-| `2_worm_2start_and_face_gear/` | latest | 2-start module-1.0 worm (5:1 with a 10T gear, then 10:1 with a 20T face gear). Holds the helical stub gear, the throated gear, the face gear v1/v2, the thrust washers, the four-arm bracket that failed, and the Python generators and FEA scripts that produced the throated and face gears |
+| `2_worm_2start_and_face_gear/` | latest | 2-start module-1.0 worm (5:1 with a 10T gear, then 10:1 with a 20T face gear). Holds the helical stub gear, the throated gear, the face gear v1/v2, the thrust washers, and the four-arm bracket that failed |
 | `servo_holder_v2/` | built | a stiff servo holder that clamps flat to the case, lightened 14 % with topology optimisation |
 | `cycloid_gearbox/` | built | the two cycloidal discs, and the one-piece double cam that replaced two separately pinned cams |
 

@@ -21,3 +21,10 @@ firmware/tools/host_sim/repro
 
 # CV captures saved with the "s" key
 vision/captures/
+
+# FreeCAD backups
+*.FCBak
+firmware/tools/host_sim/libspinebrake.so
+
+# Scratch Blender scenes
+v3/mockup.blend
