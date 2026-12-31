@@ -13,7 +13,7 @@ the [AI Disclosure](README.md#ai-disclosure).
 Pictures from the build are in the [gallery](docs/GALLERY.md).
 
 - [V1: November 2025 to April 2026](#v1-november-2025-to-april-2026)
-- [V2 design: May to August 2026](#v2-design-may-to-august-2026)
+- [V2 design: February to August 2026](#v2-design-february-to-august-2026)
 - [September 2026: bring-up](#september-2026-bring-up)
 - [October 2026: the base, vision and the demo](#october-2026-the-base-vision-and-the-demo)
 - [V3 proof of concept: November 2026](#v3-proof-of-concept-november-2026)
@@ -73,10 +73,17 @@ and MG996R servos pulling rubber-band tendons in a three-finger hand, through a 
 
 ---
 
-## V2 design: May to August 2026
+## V2 design: February to August 2026
 
 V2: a 1 m arm worn on the back, ST3215 serial bus servos at every joint, timing belts for the shoulder, elbow and
 forearm, a cycloidal reducer on the base, and an ESP32 with a camera in the hand.
+
+### February to April 2026: first CAD
+- **Feb 27–28:** the first V2 base in Fusion, thin enough to wear, with the servo lying flat inside it.
+- **Apr 20–26:** tried shoulders made with Fusion's generative design, then a plain box, then a box with generative ribs.
+- **Apr 28:** the first full segment on its base, drawn next to V1.
+
+![V1 on the left and the first V2 segment on the right, April 28](docs/images/build/2026-04-28_v1_next_to_v2_cad.png)
 
 ### May 2026
 - **May 2:** looked at a flexible-finger gripper design for reference.

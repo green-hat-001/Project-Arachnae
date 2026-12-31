@@ -82,7 +82,7 @@ in [`cad/v1/`](cad/v1).
 
 ![V1 on the bench and worn, January 2026](docs/images/v1_bench_and_worn.jpg)
 
-**V2** (May 2026 onward) moved to serial bus servos with position feedback, a single ESP32 with
+**V2** (February 2026 onward) moved to serial bus servos with position feedback, a single ESP32 with
 a camera, and everything above.
 
 ![V2 putting a bottle down on a table, driven from my phone](docs/images/v2_placing_a_bottle.gif)

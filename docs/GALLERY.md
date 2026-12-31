@@ -3,16 +3,17 @@
 The build in pictures, in order. The date of each one is when I took the photo or screenshot. What happened between them is
 in the [timeline](../TIMELINE.md), and the clips are in [videos](videos/README.md).
 
-- [V1 in CAD](#v1-in-cad-november-2025)
+- [V1 in CAD](#v1-in-cad)
 - [V1: first parts](#v1-first-parts-december-2025)
 - [V1: the hand](#v1-the-hand)
 - [V1: electronics](#v1-electronics-january-2026)
-- [V1: the whole arm](#v1-the-whole-arm-february-2026)
+- [V1: the whole arm](#v1-the-whole-arm)
 - [V2 in CAD](#v2-in-cad)
 - [V2: the base gearbox](#v2-the-base-gearbox)
+- [V2: printing](#v2-printing-may-2026)
 - [V2: finished](#v2-finished)
 
-## V1 in CAD (November 2025)
+## V1 in CAD
 
 | ![Base from above, showing a small gear driving a large ring of teeth](images/build/2025-11-14_v1_base_gears_cad.png) | ![Section through the base](images/build/2025-11-14_v1_base_section_cad.png) |
 |---|---|
@@ -21,6 +22,14 @@ in the [timeline](../TIMELINE.md), and the clips are in [videos](videos/README.m
 ![The base with the first arm section on it](images/build/2025-11-16_v1_shoulder_cad.png)
 
 **Nov 16:** the first arm section on the base, with a pulley at the joint.
+
+| ![Section through the base with a flat gear and a pair of bevel gears](images/build/2025-11-29_v1_base_gears_section_cad.png) | ![A servo mounted on the turntable next to a toothed pulley](images/build/2025-12-11_v1_shoulder_servo_cad.png) |
+|---|---|
+| **Nov 29:** bevel gears added, so the motor can sit beside the base | **Dec 11:** the shoulder servo on the turntable |
+
+| ![Section showing a part-gear meshing with a small gear](images/build/2025-12-24_v1_shoulder_gear_section_cad.png) | ![Section through the whole V1 base in many colours](images/build/2026-04-09_v1_base_section_cad.png) |
+|---|---|
+| **Dec 24:** cut through the shoulder, with its part-gear in green | **Apr 9:** the whole base cut in half |
 
 ## V1: first parts (December 2025)
 
@@ -48,6 +57,18 @@ Three fingers, pulled closed by servos through tendons.
 |---|---|
 | **Jan 2:** the hand in one colour, with fingertip sleeves | **Jan 19:** wired up |
 
+| ![Three red fingers on a block, one of them lying down](images/build/2025-12-19_v1_finger_layout_cad.png) | ![A tendon spool pulled apart into five pieces](images/build/2026-01-03_v1_tendon_spool_cad.png) |
+|---|---|
+| **Dec 19:** working out where three fingers should go | **Jan 3:** the spool that winds a tendon in, taken apart |
+
+| ![Red blocks marking the space to avoid and green rings to keep](images/build/2025-12-25_v1_generative_setup.png) | ![A bone-like frame holding a ring above a plate](images/build/2025-12-26_v1_generative_servo_frame.png) |
+|---|---|
+| **Dec 25:** setting up Fusion's generative design for the finger mount. Red is space to avoid, green is what has to stay | **Dec 26:** one of the frames it came up with |
+
+![The hand pulled apart, showing the servos and spools inside](images/build/2025-12-31_v1_hand_inside_cad.png)
+
+**Dec 31:** inside the hand, with the servos and their spools
+
 ## V1: electronics (January 2026)
 
 | ![Servo board on a printed wiring diagram](images/build/2026-01-25_v1_servo_board_on_diagram.jpg) | ![Servo board and voltage converter in a printed tray](images/build/2026-01-27_v1_power_tray.jpg) |
@@ -62,7 +83,15 @@ Three fingers, pulled closed by servos through tendons.
 
 **Jan 28:** powered on.
 
-## V1: the whole arm (February 2026)
+| ![The electronics boxes stacked in different colours](images/build/2026-01-24_v1_electronics_cad.png) | ![A webcam view with lines drawn over my arm and three angles](images/build/2026-02-01_v1_arm_tracking.png) |
+|---|---|
+| **Jan 24:** the electronics boxes in CAD, one colour each | **Feb 1:** a webcam reading the shoulder, elbow and wrist angles of my own arm |
+
+## V1: the whole arm
+
+![V1 on the bench, bent over the table with rubber bands holding it up](images/build/2026-01-27_v1_whole_arm_bench.jpg)
+
+**Jan 27:** the arm on the bench, with rubber bands taking some of the weight
 
 | ![V1 standing on the bench without its hand](images/build/2026-02-01_v1_standing.jpg) | ![Rubber bands stretched over the elbow](images/build/2026-02-01_v1_rubber_bands.jpg) |
 |---|---|
@@ -78,21 +107,65 @@ Three fingers, pulled closed by servos through tendons.
 |---|---|
 | **Feb 27:** a new base case | **Apr 22:** an early open-lattice shoulder |
 
+| ![Inside the first base, with a large pulley and small gears](images/build/2026-02-27_v2_first_base_gears_cad.png) | ![A thin base cut in half, with the servo on its left](images/build/2026-02-27_v2_first_base_section_cad.png) |
+|---|---|
+| **Feb 27:** inside that base, with its pulley and bevel gears | **Feb 27:** the same base cut in half, with the servo lying flat |
+
+| ![A servo standing on a blue turntable](images/build/2026-02-28_v2_turntable_servo_cad.png) | ![A shoulder made of branching struts](images/build/2026-04-20_v2_generative_shoulder.png) |
+|---|---|
+| **Feb 28:** the shoulder servo on the turntable | **Apr 20:** a shoulder made with generative design |
+
+| ![A plain box-shaped shoulder on the base](images/build/2026-04-25_v2_boxed_shoulder_cad.png) | ![Branching ribs growing over a flat shell](images/build/2026-04-26_v2_ribs_cad.png) |
+|---|---|
+| **Apr 25:** a plain box instead | **Apr 26:** the box again, with generative ribs on the outside |
+
+| ![Belt pulleys above a servo box](images/build/2026-04-27_v2_belt_stage_cad.png) | ![Two toothed pulleys set into the top of a segment](images/build/2026-04-28_v2_pulleys_cad.png) |
+|---|---|
+| **Apr 27:** the belt pulleys and the servo box | **Apr 28:** pulleys built into the top of a segment |
+
 | ![Front section through an arm segment](images/build/2026-04-28_v2_section_front_cad.png) | ![Side section through an arm segment](images/build/2026-04-28_v2_section_side_cad.png) |
 |---|---|
 | **Apr 28:** cut through an arm segment, with the pulleys in yellow | **Apr 28:** the same segment from the side |
 
-![The cycloidal disc sitting inside its ring of pins](images/build/2026-05-06_v2_cycloidal_disc_cad.png)
+| ![The first complete segment standing on the base](images/build/2026-04-28_v2_first_segment_cad.png) | ![The wide V1 base next to the much slimmer V2](images/build/2026-04-28_v1_next_to_v2_cad.png) |
+|---|---|
+| **Apr 28:** the first full segment on its base | **Apr 28:** V1 on the left, V2 on the right |
 
-**May 6:** the cycloidal disc and its pins, the reducer inside the base.
+![Front view of a two-finger gripper](images/build/2026-05-03_v2_gripper_cad.png)
+
+**May 3:** V2's gripper, with two fingers instead of V1's three
 
 ## V2: the base gearbox
 
 The full story of this joint is in [BASE_GEARBOX.md](BASE_GEARBOX.md).
 
+| ![Two base layouts side by side from above](images/build/2026-05-05_v2_base_two_layouts_cad.png) | ![Sketch of a wavy disc with eleven pins around it](images/build/2026-05-06_v2_cycloid_sketch_cad.png) |
+|---|---|
+| **May 5:** two layouts for the base, side by side | **May 6:** the sketch the cycloidal disc comes from |
+
+| ![The cycloidal disc sitting inside its ring of pins](images/build/2026-05-06_v2_cycloidal_disc_cad.png) | ![Section through two stacked discs and the parts that push them](images/build/2026-05-06_v2_double_cam_section_cad.png) |
+|---|---|
+| **May 6:** the disc and its pins, the reducer inside the base | **May 6:** two discs stacked, cut in half |
+
+| ![A servo driving a worm underneath the round gearbox](images/build/2026-05-06_v2_worm_drive_cad.png) | ![The gearbox with a see-through case and a blue disc](images/build/2026-05-07_v2_cycloid_see_through_cad.png) |
+|---|---|
+| **May 6:** the worm drive underneath | **May 7:** the case made see-through to check the disc |
+
+| ![The whole base cut in half along the worm](images/build/2026-09-03_v2_base_section_worm_cad.png) | ![The whole base cut in half through the middle shaft](images/build/2026-09-03_v2_base_section_shaft_cad.png) |
+|---|---|
+| **Sep 3:** the base cut along the worm, with the servo on the right | **Sep 3:** the same base cut through its middle shaft |
+
+![The first cycloidal disc seen from above inside its pins](images/build/2026-09-03_v2_cycloid_section_cad.png)
+
+**Sep 3:** the first disc inside its pins, from above
+
 | ![The base gearbox bolted under the back plate](images/build/2026-09-30_v2_base_on_back_plate.jpg) | ![The worm meshing with its gear](images/build/2026-10-02_v2_worm_in_place.jpg) |
 |---|---|
 | **Sep 30:** the base gearbox on the back plate | **Oct 2:** the worm in place |
+
+| ![The base between the back plate and the arm](images/build/2026-09-30_v2_base_other_side.jpg) | ![The base with its first servo holder and its wiring](images/build/2026-10-02_v2_base_old_holder.jpg) |
+|---|---|
+| **Sep 30:** the base from the other side | **Oct 2:** the old servo holder, just before I replaced it. It rocked every time the gears skipped |
 
 | ![A printed worm held in two fingers](images/build/2026-10-03_v2_printed_worm.jpg) | ![A small printed gear with damaged teeth](images/build/2026-10-03_v2_worn_gear.jpg) |
 |---|---|
@@ -102,8 +175,30 @@ The full story of this joint is in [BASE_GEARBOX.md](BASE_GEARBOX.md).
 |---|---|
 | **Oct 3:** the cycloidal gearbox open, with its steel pins out | **Oct 3:** the base in pieces |
 
+## V2: printing (May 2026)
+
+| ![Base gearbox parts laid out on a print bed](images/build/2026-05-14_v2_base_print_plate.png) | ![A printed ring held up in one hand](images/build/2026-05-15_v2_base_ring.jpg) |
+|---|---|
+| **May 14:** the base gearbox laid out to print | **May 15:** a printed ring for the base |
+
+| ![Smaller parts on a print bed next to a print time estimate](images/build/2026-05-17_v2_print_plate.png) | ![An arm shell and its side panels on a print bed](images/build/2026-05-17_v2_shell_print_plate.png) |
+|---|---|
+| **May 17:** one plate, about 122 g of plastic and 10 hours of printing | **May 17:** an arm shell and its sides |
+
 ## V2: finished
 
 | ![The servo bus board held in one hand](images/build/2026-09-18_v2_servo_driver_board.jpg) | ![V2 worn](images/worn_2026-09-30.jpg) |
 |---|---|
 | **Sep 18:** the board that talks to all the servos | **Sep 30:** V2 worn |
+
+| ![V2 worn in June](images/worn_2026-06-15.jpg) | ![The gripper from the front, with a camera above it](images/build/2026-06-17_v2_gripper.jpg) |
+|---|---|
+| **Jun 15:** the first photos of V2 being worn | **Jun 17:** the gripper from the front, with the camera above it |
+
+| ![V2 laid out along a table next to its battery](images/build/2026-09-15_v2_on_the_table.jpg) | ![V2 stretched out on the bench](images/arm_on_bench.jpg) |
+|---|---|
+| **Sep 15:** V2 on the table with its battery | **Sep 30:** the full length of it on the bench |
+
+| ![V2 worn, seen from the side, reaching down to the floor](images/build/2026-09-30_v2_worn_side.jpg) | ![V2 on a table covered in tools and screws](images/build/2026-10-03_v2_parts_table.jpg) |
+|---|---|
+| **V2 worn, from the side**, reaching almost to the floor | **Oct 3:** back on the table, with the tools out |
